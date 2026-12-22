@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1c0d38">
+<title>LOLBITS para League of Legends en Windows</title>
+<meta name="description" content="LOLBITS pone tus runas y objetos en League of Legends, te sugiere vetos y puntúa tus partidas. Para Windows 10 y 11.">
+<link rel="icon" href="logo.ico">
+<style>
+:root{color-scheme:dark;--noche:#1c0d38;--tinta:#25083a;--violeta:#6a1fd0;--lila:#c9a6ff;--menta:#86f7bd;--claro:#fbf6ff;--suave:#d3c2ee;--rosa:#ff9ab8;
+ --titulo:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--margen:clamp(20px,4.4vw,84px);
+ --gota:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v7h-1zM1 0h1v8h-1zM2 0h1v9h-1zM3 0h1v9h-1zM4 0h1v9h-1zM5 0h1v8h-1zM6 0h1v7h-1zM7 0h1v5h-1zM8 0h1v4h-1zM9 0h1v4h-1zM10 0h1v4h-1zM11 0h1v5h-1zM12 0h1v6h-1zM13 0h1v7h-1zM14 0h1v7h-1zM15 0h1v7h-1zM16 0h1v6h-1zM17 0h1v5h-1zM18 0h1v4h-1zM19 0h1v4h-1zM20 0h1v5h-1zM21 0h1v6h-1z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--claro);font:18px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block}img{max-width:100%;height:auto}
+h1,h2{font-family:var(--titulo);font-weight:700;font-stretch:75%;letter-spacing:-.012em;line-height:.98;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:4px solid var(--foco,#fff);outline-offset:4px;border-radius:4px}
+.salta{position:absolute;left:-999px}.salta:focus{left:16px;top:16px;z-index:9;background:#fff;color:#000;padding:8px 14px}
+
+.cabecera{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px var(--margen) 0;z-index:2}
+.marca{display:flex;align-items:center;gap:12px;font:700 26px/1 var(--titulo);letter-spacing:.01em}
+.marca svg{width:46px;height:41px}
+.cabecera a{color:var(--claro);text-underline-offset:5px;text-decoration-thickness:2px;padding:10px 0}
+
+/* Portada */
+.portada{position:relative;padding:66px var(--margen) 120px;background:linear-gradient(transparent calc(100% - 260px),var(--noche)),radial-gradient(ellipse 70% 85% at 74% 50%,#4b17a0 0,transparent 100%),var(--noche)}
+.portada .rejilla{display:grid;grid-template-columns:minmax(350px,25vw) 1fr;column-gap:clamp(36px,4vw,80px);}
+.portada h1{grid-column:1/-1;font-size:clamp(3rem,7.3vw,8.25rem);line-height:.92;padding:clamp(28px,3.2vw,56px) 0 clamp(26px,2.6vw,44px);position:relative;z-index:1}
+.portada h1 span{display:block}
+.escena-app{position:relative;margin-right:calc(var(--margen)*-1)}
+.escena-app img{width:100%;border-radius:18px 0 0 18px}
+.marco{box-shadow:0 0 0 6px var(--borde,var(--tinta)),0 16px 0 6px var(--borde,var(--tinta))}
+.pulpo{position:absolute;width:clamp(190px,22.5vw,400px);right:clamp(28px,5vw,110px);bottom:calc(100% - 1.6vw);aspect-ratio:37/33}
+.pulpo svg{width:100%;height:100%;overflow:visible}
+.cara{display:none}[data-estado=comprobando] .c-normal,[data-estado=lista] .c-normal,[data-estado=descargando] .c-baja,[data-estado=verificando] .c-mira,[data-estado=hecho] .c-lista,[data-estado=error] .c-error{display:inline}
+.pulpo svg{animation:bote 1.6s steps(1) infinite}
+[data-estado=descargando] .pulpo svg{animation-duration:.6s}[data-estado=error] .pulpo svg,[data-estado=verificando] .pulpo svg{animation:none}
+@keyframes bote{50%{transform:translateY(-2.7%)}}
+
+/* Descarga */
+.descarga{padding-top:clamp(20px,4.2vw,90px)}
+.frase{font-size:clamp(1.15rem,1.45vw,1.5rem);line-height:1.35;margin-bottom:26px;max-width:24em}
+.boton{appearance:none;border:0;font:700 clamp(1.45rem,1.8vw,1.8rem)/1.1 var(--titulo);font-stretch:85%;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:76px;padding:16px 22px;background:var(--menta);color:#10261c;border-radius:10px;box-shadow:0 8px 0 #2c9d68;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s,background .15s}
+.boton svg{width:30px;height:30px;flex:none}
+.boton:hover{background:#a9ffd3}.boton:active{transform:translateY(6px);box-shadow:0 2px 0 #2c9d68}
+.boton:disabled{background:#4c3a72;color:#efe6ff;box-shadow:0 8px 0 #2f2150;cursor:progress;transform:none}
+[data-estado=error] .boton.principal{background:var(--rosa);color:#3a0620;box-shadow:0 8px 0 #a83a62}
+.ficha{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:26px;color:var(--suave);font-size:1rem}
+.ficha span{white-space:nowrap}
+.panel{margin-top:24px;min-height:112px}
+.linea{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:27px}
+#porcentaje{font:700 2.6rem/1 var(--titulo);font-variant-numeric:tabular-nums}
+progress{appearance:none;display:block;width:100%;height:22px;border:0;background:#3b2467;margin:0 0 12px;
+ -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent calc(5% - 4px) 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent calc(5% - 4px) 5%)}
+progress::-webkit-progress-bar{background:#3b2467}progress::-webkit-progress-value{background:var(--menta)}progress::-moz-progress-bar{background:var(--menta)}
+[hidden]{display:none!important}
+#status{font-size:1rem;overflow-wrap:anywhere}
+.enlace{background:none;border:0;padding:8px 0;font:inherit;font-size:1rem;color:var(--menta);text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+#save{display:inline-block;margin-top:4px}
+#url{width:100%;margin-top:14px;font:inherit;font-size:1rem;padding:12px;background:#2b1650;color:#fff;border:2px solid #8f63d6;border-radius:8px}
+
+/* Escenas */
+.escena{position:relative;padding:clamp(120px,10vw,170px) var(--margen) clamp(72px,6.4vw,120px);background:var(--fondo);color:var(--texto,var(--claro))}
+.escena::before{content:"";position:absolute;left:0;right:0;top:-8px;height:75px;background:var(--previo);-webkit-mask:var(--gota) 0 0/176px 80px repeat-x;mask:var(--gota) 0 0/176px 80px repeat-x}
+.dentro{max-width:1752px;margin:auto;display:grid;align-items:center;gap:clamp(36px,5vw,96px)}
+.escena h2{font-size:clamp(2.6rem,5.4vw,6rem)}
+.escena .pie{font-size:clamp(1.05rem,1.3vw,1.3rem);margin-top:20px;max-width:26em}
+.escena .marco{border-radius:16px}
+.lila{--fondo:var(--lila);--texto:var(--tinta);--foco:var(--tinta)}.noche{--fondo:var(--noche)}.violeta{--fondo:var(--violeta)}.menta{--fondo:var(--menta);--texto:#0d2a1f;--foco:#0d2a1f}
+.equipar .dentro{grid-template-columns:5fr 7fr}
+.pila{display:grid;gap:44px}.pila .corto{width:78%;justify-self:end}
+.rival .dentro{grid-template-columns:7fr 5fr}
+.rival{--borde:#8a4be8}.cruce{display:grid;gap:44px}.cruce .rivales{width:100%}
+.compra .dentro,.duos .dentro{grid-template-columns:5fr 7fr}
+.nota .dentro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(36px,4vw,64px)}
+.escala{width:100%;display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(3px,.6vw,10px);margin:0;padding:0;list-style:none}
+.escala li{display:flex;flex-direction:column;justify-content:flex-end;font:700 clamp(1.05rem,3vw,3.2rem)/1 var(--titulo);color:#170728}
+details{min-width:0}.escala b{display:grid;place-items:center;background:var(--c);height:clamp(44px,6.4vw,110px)}
+.escala svg{width:min(150%,190px);aspect-ratio:37/33;align-self:center;margin-bottom:-1%}
+.nota{--borde:#8a4be8}.nota .marco{width:min(100%,1120px)}
+.jungla .dentro{grid-template-columns:6fr 6fr}.jungla img{width:min(100%,720px)}
+
+/* Instalar */
+.instalar .dentro{grid-template-columns:minmax(0,1fr);gap:clamp(40px,4.4vw,72px)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px);margin:0;padding:0;list-style:none}
+.pasos svg{color:var(--menta);width:clamp(110px,13vw,200px);height:auto;margin-bottom:22px}
+.pasos svg{transform:translateX(-6.25%)}
+.pasos b{display:block;font:700 clamp(1.5rem,2.2vw,2.3rem)/1.05 var(--titulo)}
+.pasos span{color:var(--suave)}
+.aviso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:start;max-width:920px;border-top:4px solid var(--lila);padding-top:26px}
+.aviso svg{width:64px;height:auto}
+.aviso strong{font:700 1.45rem/1.2 var(--titulo)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--menta);padding:8px 0;width:max-content;max-width:100%}
+code{font:15px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;display:block;background:#0f0520;padding:12px 14px;border-radius:6px;margin:6px 0 12px}
+.instalar .boton{max-width:420px}
+.yala .dentro{grid-template-columns:auto 1fr;justify-content:start}
+.yala .mini{width:clamp(130px,17vw,280px);aspect-ratio:37/33}.yala.escena{padding-bottom:clamp(64px,6vw,110px)}
+.final{position:relative;background:#120627;color:var(--suave);padding:44px var(--margen);font-size:1rem}
+.final .dentro{grid-template-columns:1fr auto;gap:24px 60px;align-items:start}.final p{max-width:46em}.final a{color:var(--claro);text-underline-offset:4px}
+
+@media(min-width:861px) and (max-height:760px){.portada h1{font-size:clamp(3rem,6.2vw,6rem)}}
+@media(max-width:860px){
+ .portada{padding-bottom:84px}
+ .portada .rejilla{grid-template-columns:1fr}
+ .portada h1{font-size:clamp(2.3rem,12.3vw,6rem);padding:26px 0 18px}
+ .descarga{padding-top:0}
+ .panel{min-height:0}
+ .escena-app{margin:calc(38vw + 8px) 0 0}.escena-app img{border-radius:14px}.pulpo{width:46vw;max-width:300px;right:50%;transform:translateX(50%);bottom:calc(100% - 3vw)}
+ .escena .dentro{grid-template-columns:minmax(0,1fr)}.rival .texto,.jungla .texto{order:-1}
+ .pila{gap:36px}.pila .corto{width:100%}
+ .cruce{gap:36px}.cruce .rivales{width:100%}
+ .escala svg{width:210%}
+ .pasos{grid-template-columns:1fr;gap:34px}.pasos li{display:grid;grid-template-columns:96px 1fr;column-gap:22px;align-items:center}.pasos svg{width:96px;margin:0;grid-row:1/3}.pasos b{align-self:end}.pasos span{align-self:start}
+ .aviso svg{width:44px}.aviso{column-gap:16px}
+ .final .dentro{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulpo svg{animation:none!important}.boton{transition:none}}
+</style></head>
+<body data-estado="comprobando">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pulpo" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#3a0238" d="M22 5h6v1h-6zM16 6h6v1h-6zM29 6h1v1h-1zM12 7h4v1h-4zM30 7h2v1h-2zM11 8h1v1h-1zM27 8h1v1h-1zM32 8h1v1h-1zM10 9h2v1h-2zM22 9h6v1h-6zM33 9h1v1h-1zM16 10h5v1h-5zM28 10h1v1h-1zM33 10h1v1h-1zM9 11h1v1h-1zM13 11h2v1h-2zM18 11h7v1h-7zM29 11h1v1h-1zM33 11h2v1h-2zM8 12h1v1h-1zM13 12h1v1h-1zM16 12h11v1h-11zM30 12h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM14 13h2v1h-2zM27 13h2v1h-2zM31 13h1v1h-1zM7 14h1v1h-1zM14 14h2v1h-2zM27 14h2v1h-2zM31 14h1v1h-1zM34 14h3v1h-3zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM29 15h2v1h-2zM37 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM29 16h1v1h-1zM38 16h1v1h-1zM6 17h1v1h-1zM10 17h2v1h-2zM29 17h1v1h-1zM6 18h1v1h-1zM9 18h3v1h-3zM29 18h1v1h-1zM5 19h2v1h-2zM11 19h1v1h-1zM29 19h1v1h-1zM12 20h1v1h-1zM29 20h1v1h-1zM4 21h1v1h-1zM12 21h1v1h-1zM39 21h1v1h-1zM12 22h1v1h-1zM30 23h1v1h-1zM38 23h1v1h-1zM13 24h1v1h-1zM30 24h1v1h-1zM4 25h1v1h-1zM13 25h1v1h-1zM31 25h1v1h-1zM33 25h4v1h-4zM4 26h1v1h-1zM13 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM12 27h1v1h-1zM32 27h2v1h-2zM5 28h2v1h-2zM10 28h2v1h-2zM33 28h2v1h-2zM7 29h3v1h-3zM34 29h1v1h-1zM8 30h1v1h-1zM34 30h1v1h-1zM8 31h1v1h-1zM34 31h1v1h-1zM9 32h1v1h-1zM33 32h1v1h-1zM9 33h2v1h-2zM15 33h2v1h-2zM26 33h2v1h-2zM32 33h2v1h-2zM10 34h1v1h-1zM14 34h1v1h-1zM17 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM32 34h1v1h-1zM11 35h3v1h-3zM17 35h2v1h-2zM24 35h1v1h-1zM29 35h3v1h-3zM19 36h1v1h-1zM23 36h2v1h-2zM20 37h3v1h-3z"/><path fill="#e9b8fb" d="M22 6h1v1h-1zM24 6h2v1h-2zM16 7h2v1h-2zM19 7h4v1h-4zM12 8h3v1h-3zM16 8h1v1h-1zM10 11h1v1h-1zM9 12h1v1h-1zM8 13h1v1h-1zM18 14h2v1h-2zM16 15h1v1h-1zM19 15h1v1h-1zM35 15h1v1h-1zM32 18h1v1h-1zM6 20h3v1h-3zM6 21h1v1h-1zM18 33h1v1h-1zM24 33h1v1h-1zM24 34h1v1h-1z"/><path fill="#c266ff" d="M23 6h1v1h-1zM26 6h1v1h-1zM24 7h6v1h-6zM18 8h6v1h-6zM28 8h3v1h-3zM14 9h5v1h-5zM29 9h3v1h-3zM11 10h3v1h-3zM30 10h2v1h-2zM11 11h1v1h-1zM31 11h2v1h-2zM10 12h2v1h-2zM9 13h2v1h-2zM18 13h1v1h-1zM32 13h2v1h-2zM9 14h1v1h-1zM16 14h1v1h-1zM8 15h2v1h-2zM14 16h1v1h-1zM36 16h1v1h-1zM7 17h3v1h-3zM35 17h1v1h-1zM13 18h1v1h-1zM34 18h1v1h-1zM9 20h1v1h-1zM9 21h1v1h-1zM4 22h1v1h-1zM9 22h1v1h-1zM34 22h1v1h-1zM9 23h1v1h-1zM33 23h4v1h-4zM9 24h1v1h-1zM9 25h1v1h-1zM10 26h1v1h-1zM30 26h1v1h-1zM8 27h2v1h-2zM31 27h1v1h-1zM12 29h1v1h-1zM16 31h1v1h-1zM26 31h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM13 33h1v1h-1zM29 33h3v1h-3zM23 34h1v1h-1zM19 35h1v1h-1zM23 35h1v1h-1zM20 36h3v1h-3z"/><path fill="#7a10cf" d="M27 6h1v1h-1zM31 8h1v1h-1zM13 16h1v1h-1zM30 16h2v1h-2zM9 19h2v1h-2zM13 21h1v1h-1zM14 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM28 22h2v1h-2zM37 22h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM23 23h1v1h-1zM28 23h1v1h-1zM15 24h13v1h-13zM15 25h4v1h-4zM24 25h3v1h-3z"/><path fill="#4d0f63" d="M28 6h1v1h-1zM26 8h1v1h-1zM21 9h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM34 12h1v1h-1zM16 13h2v1h-2zM25 13h2v1h-2zM11 14h1v1h-1zM7 16h1v1h-1zM31 17h1v1h-1zM38 17h1v1h-1zM35 18h3v1h-3zM7 19h1v1h-1zM34 19h2v1h-2zM37 19h2v1h-2zM36 20h1v1h-1zM38 20h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM35 21h1v1h-1zM37 21h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM35 22h1v1h-1zM5 23h2v1h-2zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM4 24h2v1h-2zM7 24h1v1h-1zM31 24h3v1h-3zM5 25h2v1h-2zM8 25h1v1h-1zM32 25h1v1h-1zM5 26h4v1h-4zM11 26h2v1h-2zM11 27h1v1h-1zM9 28h1v1h-1z"/><path fill="#fdf1ff" d="M18 7h1v1h-1zM15 8h1v1h-1zM17 15h2v1h-2zM15 16h2v1h-2zM34 16h2v1h-2zM33 17h1v1h-1zM14 18h1v1h-1z"/><path fill="#d68dff" d="M23 7h1v1h-1zM17 8h1v1h-1zM12 9h2v1h-2zM32 12h2v1h-2zM8 14h1v1h-1zM17 14h1v1h-1zM15 15h1v1h-1zM33 15h2v1h-2zM33 16h1v1h-1zM14 17h3v1h-3zM32 17h1v1h-1zM34 17h1v1h-1zM36 17h2v1h-2zM33 18h1v1h-1zM32 19h2v1h-2zM33 20h1v1h-1zM5 21h1v1h-1zM7 21h2v1h-2zM33 21h1v1h-1zM33 22h1v1h-1zM9 26h1v1h-1zM6 27h2v1h-2zM30 27h1v1h-1zM30 28h2v1h-2zM10 29h2v1h-2zM30 29h3v1h-3zM10 30h1v1h-1zM32 30h1v1h-1zM10 31h1v1h-1zM32 31h1v1h-1zM18 34h2v1h-2z"/><path fill="#b645fb" d="M24 8h1v1h-1zM19 9h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM19 13h6v1h-6zM10 14h1v1h-1zM20 14h2v1h-2zM25 14h2v1h-2zM32 14h1v1h-1zM20 15h2v1h-2zM27 15h1v1h-1zM36 15h1v1h-1zM9 16h1v1h-1zM17 16h5v1h-5zM37 16h1v1h-1zM13 17h1v1h-1zM17 17h4v1h-4zM7 18h1v1h-1zM12 18h1v1h-1zM15 18h3v1h-3zM8 19h1v1h-1zM12 19h4v1h-4zM5 20h1v1h-1zM13 20h1v1h-1zM32 20h1v1h-1zM34 21h1v1h-1zM8 22h1v1h-1zM38 22h1v1h-1zM37 23h1v1h-1zM34 24h3v1h-3zM31 26h1v1h-1zM5 27h1v1h-1zM29 27h1v1h-1zM7 28h1v1h-1zM12 28h1v1h-1zM29 28h1v1h-1zM13 29h1v1h-1zM29 29h1v1h-1zM11 30h3v1h-3zM30 30h2v1h-2zM11 31h3v1h-3zM15 31h1v1h-1zM30 31h2v1h-2zM10 32h4v1h-4zM15 32h2v1h-2zM26 32h2v1h-2zM31 32h2v1h-2zM11 33h2v1h-2z"/><path fill="#681c8e" d="M25 8h1v1h-1zM20 9h1v1h-1zM28 9h1v1h-1zM32 9h1v1h-1zM14 10h1v1h-1zM29 10h1v1h-1zM30 11h1v1h-1zM12 12h1v1h-1zM11 13h1v1h-1zM34 13h1v1h-1zM33 14h1v1h-1zM10 15h1v1h-1zM31 15h2v1h-2zM8 16h1v1h-1zM32 16h1v1h-1zM30 17h1v1h-1zM8 18h1v1h-1zM30 18h2v1h-2zM38 18h1v1h-1zM30 19h2v1h-2zM10 20h2v1h-2zM30 20h2v1h-2zM34 20h1v1h-1zM10 21h2v1h-2zM30 21h2v1h-2zM38 21h1v1h-1zM5 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM31 22h1v1h-1zM36 22h1v1h-1zM4 23h1v1h-1zM11 23h1v1h-1zM31 23h2v1h-2zM10 24h3v1h-3zM37 24h1v1h-1zM11 25h2v1h-2zM10 27h1v1h-1zM32 28h1v1h-1zM33 29h1v1h-1zM9 30h1v1h-1zM33 30h1v1h-1zM9 31h1v1h-1zM33 31h1v1h-1zM14 33h1v1h-1zM17 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM11 34h3v1h-3zM29 34h3v1h-3z"/><path fill="#8f17ea" d="M22 14h3v1h-3zM22 15h2v1h-2zM25 15h2v1h-2zM22 16h1v1h-1zM24 16h4v1h-4zM21 17h8v1h-8zM19 18h10v1h-10zM17 19h12v1h-12zM15 20h14v1h-14zM14 21h15v1h-15zM15 22h4v1h-4zM20 22h3v1h-3zM24 22h4v1h-4zM15 23h4v1h-4zM20 23h3v1h-3zM24 23h4v1h-4zM29 23h1v1h-1zM14 24h1v1h-1zM28 24h2v1h-2zM14 25h1v1h-1zM19 25h5v1h-5zM27 25h4v1h-4zM14 26h15v1h-15zM13 27h16v1h-16zM14 28h13v1h-13zM15 29h1v1h-1zM17 29h9v1h-9z"/><path fill="#a22af8" d="M14 15h1v1h-1zM24 15h1v1h-1zM28 15h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM12 17h1v1h-1zM18 18h1v1h-1zM16 19h1v1h-1zM14 20h1v1h-1zM10 25h1v1h-1zM29 26h1v1h-1zM8 28h1v1h-1zM13 28h1v1h-1zM27 28h2v1h-2zM14 29h1v1h-1zM16 29h1v1h-1zM26 29h3v1h-3zM14 30h16v1h-16zM14 31h1v1h-1zM17 31h9v1h-9zM27 31h3v1h-3zM18 32h7v1h-7zM29 32h2v1h-2zM19 33h5v1h-5zM20 34h3v1h-3zM20 35h3v1h-3z"/><path fill="#86f7bd" d="M36 19h1v1h-1zM35 20h1v1h-1zM37 20h1v1h-1zM36 21h1v1h-1zM7 23h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM7 25h1v1h-1z"/></symbol><symbol id="cara-normal" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M16 21h1v1h-1zM17 21h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1z"/><path fill="#86f7bd" d="M25 21h1v1h-1zM26 21h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1z"/><path fill="#ec72e0" d="M19 25h1v1h-1zM23 25h1v1h-1zM21 27h1v1h-1z"/><path fill="#ff83d3" d="M19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1z"/></symbol><symbol id="cara-baja" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M16 23h1v1h-1zM17 23h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1z"/><path fill="#86f7bd" d="M25 23h1v1h-1zM26 23h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1z"/><path fill="#3a0238" d="M20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1z"/></symbol><symbol id="cara-mira" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1z"/><path fill="#86f7bd" d="M24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1z"/><path fill="#3a0238" d="M20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1z"/></symbol><symbol id="cara-lista" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M16 21h1v1h-1zM17 21h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1z"/><path fill="#86f7bd" d="M25 21h1v1h-1zM26 21h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1z"/><path fill="#ff83d3" d="M19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1z"/><path fill="#ec72e0" d="M20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1z"/></symbol><symbol id="cara-error" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#ff8a96" d="M15 21h1v1h-1zM18 21h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1z"/><path fill="#ff8a96" d="M24 21h1v1h-1zM27 21h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1z"/><path fill="#3a0238" d="M20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1z"/></symbol><symbol id="i-baja" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h-4zM6 2h4v1h-4zM6 3h4v1h-4zM6 4h4v1h-4zM6 5h4v1h-4zM2 6h12v1h-12zM3 7h10v1h-10zM4 8h8v1h-8zM5 9h6v1h-6zM6 10h4v1h-4zM7 11h2v1h-2zM1 13h14v1h-14zM1 14h14v1h-14z"/></symbol><symbol id="i-sube" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M7 2h2v1h-2zM6 3h4v1h-4zM5 4h6v1h-6zM4 5h8v1h-8zM3 6h10v1h-10zM2 7h12v1h-12zM6 8h4v1h-4zM6 9h4v1h-4zM6 10h4v1h-4zM6 11h4v1h-4zM6 12h4v1h-4z"/></symbol><symbol id="i-enlace" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h9v1h-9zM2 2h1v1h-1zM10 2h1v1h-1zM2 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM5 4h9v1h-9zM2 5h1v1h-1zM5 5h9v1h-9zM2 6h1v1h-1zM5 6h9v1h-9zM2 7h1v1h-1zM5 7h9v1h-9zM2 8h1v1h-1zM5 8h9v1h-9zM2 9h1v1h-1zM5 9h9v1h-9zM2 10h12v1h-12zM5 11h9v1h-9zM5 12h9v1h-9zM5 13h9v1h-9z"/></symbol><symbol id="i-abre" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c9a6ff" d="M1 1h14v1h-14zM1 2h1v1h-1zM4 2h7v1h-7zM14 2h1v1h-1zM1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z"/><path fill="#25083a" d="M2 2h2v1h-2zM12 2h1v1h-1z"/><path fill="#ff83d3" d="M11 2h1v1h-1z"/><path fill="#86f7bd" d="M13 2h1v1h-1z"/><path fill="#6a1fd0" d="M2 4h12v1h-12zM2 5h2v1h-2zM5 5h9v1h-9zM2 6h2v1h-2zM6 6h8v1h-8zM2 7h2v1h-2zM7 7h7v1h-7zM2 8h2v1h-2zM8 8h6v1h-6zM2 9h2v1h-2zM9 9h5v1h-5zM2 10h2v1h-2zM8 10h6v1h-6zM2 11h2v1h-2zM6 11h1v1h-1zM9 11h5v1h-5zM2 12h6v1h-6zM9 12h5v1h-5zM2 13h12v1h-12z"/><path fill="#fbf6ff" d="M4 5h1v1h-1zM4 6h2v1h-2zM4 7h3v1h-3zM4 8h4v1h-4zM4 9h5v1h-5zM4 10h4v1h-4zM4 11h2v1h-2zM7 11h2v1h-2zM8 12h1v1h-1z"/></symbol><symbol id="i-juega" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c9a6ff" d="M3 2h4v1h-4zM9 2h4v1h-4zM2 3h12v1h-12zM1 4h2v1h-2zM5 4h7v1h-7zM14 4h1v1h-1zM1 5h2v1h-2zM5 5h6v1h-6zM14 5h1v1h-1zM1 6h1v1h-1zM6 6h3v1h-3zM11 6h4v1h-4zM1 7h1v1h-1zM6 7h3v1h-3zM11 7h4v1h-4zM1 8h2v1h-2zM5 8h10v1h-10zM1 9h2v1h-2zM5 9h10v1h-10zM1 10h14v1h-14zM1 11h4v1h-4zM11 11h4v1h-4zM1 12h3v1h-3zM12 12h3v1h-3zM1 13h3v1h-3zM12 13h3v1h-3z"/><path fill="#25083a" d="M3 4h2v1h-2zM3 5h2v1h-2zM11 5h1v1h-1zM2 6h4v1h-4zM2 7h4v1h-4zM3 8h2v1h-2zM3 9h2v1h-2z"/><path fill="#86f7bd" d="M12 4h2v1h-2zM12 5h2v1h-2z"/><path fill="#ff83d3" d="M9 6h2v1h-2zM9 7h2v1h-2z"/><path fill="#6a1fd0" d="M5 11h6v1h-6zM4 12h1v1h-1zM11 12h1v1h-1z"/></symbol><symbol id="i-escudo" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd166" d="M7 1h2v1h-2zM6 2h4v1h-4zM5 3h6v1h-6zM5 4h2v1h-2zM9 4h2v1h-2zM4 5h3v1h-3zM9 5h3v1h-3zM4 6h3v1h-3zM9 6h3v1h-3zM3 7h4v1h-4zM9 7h4v1h-4zM3 8h4v1h-4zM9 8h4v1h-4zM2 9h5v1h-5zM9 9h5v1h-5zM2 10h12v1h-12zM1 11h6v1h-6zM9 11h6v1h-6zM1 12h6v1h-6zM9 12h6v1h-6zM1 13h14v1h-14z"/><path fill="#25083a" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM7 9h2v1h-2zM7 11h2v1h-2zM7 12h2v1h-2z"/></symbol></defs></svg>
+<a class="salta" href="#descarga">Ir a la descarga</a>
+<header class="cabecera"><div class="marca"><svg aria-hidden="true"><use href="#pulpo"/><use href="#cara-normal"/></svg>LOLBITS</div><a href="#yala">Ya la tengo</a></header>
+<main>
+<section class="portada"><div class="rejilla">
+ <h1><span>Eliges campeón.</span><span>LOLBITS te equipa.</span></h1>
+ <div class="descarga" id="descarga" tabindex="-1">
+  <p class="frase" id="frase">Runas y objetos puestos solos en League of Legends.</p>
+  <button id="copiar" class="boton" type="button" hidden><svg aria-hidden="true"><use href="#i-enlace"/></svg><span>Copiar enlace</span></button>
+  <input id="url" readonly hidden aria-label="Enlace de descarga">
+  <button id="download" class="boton principal" type="button" disabled><svg aria-hidden="true"><use href="#i-baja"/></svg><span id="rotulo">Comprobando versión…</span></button>
+  <div class="ficha"><span>Windows 10 y 11</span><span id="version">Versión…</span><span id="size"></span></div>
+  <div class="panel">
+   <div class="linea" id="avance" hidden><span id="porcentaje" aria-hidden="true">0 %</span><span id="megas" aria-hidden="true"></span></div>
+   <progress id="progress" max="100" value="0" hidden aria-label="Progreso de descarga"></progress>
+   <p id="status" role="status" aria-live="polite">Comprobando la firma de la publicación.</p>
+   <a id="save" class="enlace" hidden>Guardar instalador</a>
+   <button id="igualmente" class="enlace" type="button" hidden>Descargar aquí igualmente</button>
+  </div>
+  <noscript><p>Activa JavaScript: la web lo usa para verificar el instalador antes de guardarlo.</p></noscript>
+ </div>
+ <div class="escena-app">
+  <div class="pulpo" aria-hidden="true"><svg viewBox="0 0 37 33"><use href="#pulpo" width="37" height="33"/><use class="cara c-normal" href="#cara-normal" width="37" height="33"/><use class="cara c-baja" href="#cara-baja" width="37" height="33"/><use class="cara c-mira" href="#cara-mira" width="37" height="33"/><use class="cara c-lista" href="#cara-lista" width="37" height="33"/><use class="cara c-error" href="#cara-error" width="37" height="33"/></svg></div>
+  <picture><source media="(max-width:600px)" srcset="web/inicio-movil.webp" width="900" height="1140"><img class="marco" src="web/inicio.webp" width="2040" height="1275" alt="Pantalla de inicio de LOLBITS con Teemo: selección en directo, objetos en orden y runas ya activas." fetchpriority="high"></picture>
+ </div>
+</div></section>
+
+<section class="escena lila equipar" style="--previo:var(--noche)"><div class="dentro">
+ <div class="texto"><h2>Runas y objetos, puestos.</h2></div>
+ <div class="pila"><img class="marco" src="web/runas.webp" width="1200" height="467" loading="lazy" alt="Página de runas de Teemo con Ataque intensificado y sus hechizos."><img class="marco corto" src="web/equipada.webp" width="1200" height="176" loading="lazy" alt="Aviso de LOLBITS: runas activas, objetos en tienda, build equipada."></div>
+</div></section>
+
+<section class="escena noche rival" style="--previo:var(--lila)"><div class="dentro">
+ <div class="cruce"><img class="marco veto" src="web/veto.webp" width="1200" height="230" loading="lazy" alt="Veto sugerido para jugar Teemo en top, con el motivo de cada uno."><img class="marco rivales" src="web/rivales.webp" width="1200" height="124" loading="lazy" alt="Retratos de tu equipo y de los cinco rivales visibles."></div>
+ <div class="texto"><h2>A quién vetar.<br>Contra quién juegas.</h2><p class="pie">LOLBITS sugiere. El veto lo haces tú.</p></div>
+</div></section>
+
+<section class="escena lila duos" style="--previo:var(--noche)"><div class="dentro">
+ <div class="texto"><h2>Con quién jugar. De quién huir.</h2><p class="pie">Los 173 campeones, con parche y fuentes.</p></div>
+ <img class="marco" src="web/duos.webp" width="1200" height="1159" loading="lazy" alt="Ficha de Leona: mejores compañeros, rivales difíciles y rivales favorables, con el motivo al pulsar una cara.">
+</div></section>
+
+<section class="escena violeta compra" style="--previo:var(--lila)"><div class="dentro">
+ <div class="texto"><h2>Compra el 1. Luego el 2.</h2></div>
+ <img class="marco" src="web/compra.webp" width="1200" height="1032" loading="lazy" alt="Orden de compra numerado del 1 al 6 con el precio de cada objeto.">
+</div></section>
+
+<section class="escena noche nota" style="--previo:var(--violeta)"><div class="dentro">
+ <h2>Cada partida, su nota.</h2>
+ <ol class="escala" role="img" aria-label="Escala de notas de 0 a 10, de rojo a verde"><li style="--c:#ef4444"><svg><use href="#pulpo"/><use href="#cara-error"/></svg><b>0</b></li><li style="--c:#ef4444"><b>1</b></li><li style="--c:#ef4444"><b>2</b></li><li style="--c:#f97316"><b>3</b></li><li style="--c:#f97316"><b>4</b></li><li style="--c:#eab308"><svg><use href="#pulpo"/><use href="#cara-mira"/></svg><b>5</b></li><li style="--c:#eab308"><b>6</b></li><li style="--c:#22c55e"><b>7</b></li><li style="--c:#22c55e"><b>8</b></li><li style="--c:#22c55e"><b>9</b></li><li style="--c:#22c55e"><svg><use href="#pulpo"/><use href="#cara-lista"/></svg><b>10</b></li></ol>
+ <picture style="display:contents"><source media="(max-width:600px)" srcset="web/nota-movil.webp" width="770" height="1728"><img class="marco" src="web/nota.webp" width="1720" height="1157" loading="lazy" alt="Informe de una partida de ejemplo con nota 7,4 y ocho apartados puntuados por colores."></picture>
+ <p class="pie" style="margin-top:0">Partida de ejemplo.</p>
+</div></section>
+
+<section class="escena menta jungla" style="--previo:var(--noche)"><div class="dentro">
+ <img class="marco" src="web/jungla.webp" width="880" height="880" loading="lazy" alt="Mapa esquemático con una ruta de jungla de seis campamentos numerados.">
+ <div class="texto"><h2>Aprende la jungla, campamento a campamento.</h2></div>
+</div></section>
+
+<section class="escena noche instalar" style="--previo:var(--menta)"><div class="dentro">
+ <h2>Tres pasos y a jugar.</h2>
+ <ol class="pasos">
+  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-baja"/></svg><b>Descarga</b><span>El archivo se verifica aquí mismo.</span></li>
+  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-abre"/></svg><b>Ábrelo</b><span>Se instala solo.</span></li>
+  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-juega"/></svg><b>Entra en LoL</b><span>Elige campeón y listo.</span></li>
+ </ol>
+ <div class="aviso"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-escudo"/></svg><div>
+  <strong>Windows puede avisarte al abrirlo</strong>
+  <p>LOLBITS todavía no lleva firma de editor, y SmartScreen avisa de programas que no conoce. Ábrelo solo si lo has bajado de esta web, que ya comprueba su SHA-256. Si no coincide, bórralo.</p>
+  <details><summary>Comprobar el SHA-256 tú mismo</summary><p>Este es el del archivo publicado:</p><code id="sha">Aún sin comprobar</code><p>Y así ves el del tuyo, en PowerShell:</p><code id="orden">Get-FileHash .\LOLBITS-Cliente.exe</code></details>
+ </div></div>
+ <a class="boton" href="#descarga"><svg aria-hidden="true"><use href="#i-sube"/></svg><span>Ir a la descarga</span></a>
+</div></section>
+
+<section class="escena lila yala" id="yala" style="--previo:var(--noche)"><div class="dentro">
+ <svg class="mini" aria-hidden="true"><use href="#pulpo"/><use href="#cara-lista"/></svg>
+ <div><h2>¿Ya la tienes? Se actualiza sola.</h2><p class="pie">Lo hace cuando no estás jugando. Para forzarlo: Ajustes, Comprobar actualización.</p></div>
+</div></section>
+</main>
+<footer class="final"><div class="dentro"><p>LOLBITS es un proyecto independiente. Riot Games no lo respalda ni lo patrocina. League of Legends y su arte, visible en las capturas, pertenecen a Riot Games.</p><a href="privacy.html">Privacidad</a></div></footer>
+<script>
+'use strict';
+const KEY={"kty":"RSA","n":"w3S5UNeJOnfx9kwwxivQWiUreW3BojdSnyEEDU54kp2TSYrDG3i9nV9eFMX8FDZkIWw9o0K5A9Y_0QpjrcSItBKE8mrAka9hlW5q94LbSljGUNYtgsV64-U_I9t-Fd2GY-Xk92Nxsnk1MlG0os4CnvPJDK9AIrilVy8FtvYL6j-K4SErK36mVfnkAtXiCQkDgdAJLDegh4BH0M19IdORgT6LeCNVtnQ-NjvozNOTq6_rJPgrpOItbJBWt08LAQ6RUZUa5YKsI3puo0a1IQ5YeSKZ7EXZeU5OEcTMvfc-fsZ0WDvDJYmZSTV7SxiRg2SBtc0CJOb8tnIZniJwWNYo9Q","e":"AQAB","alg":"RS256","ext":true,"key_ops":["verify"]};
+const $=id=>document.getElementById(id);
+let manifest=null, loading=false, blobURL=null;
+const originBase=new URL('.',location.href);
+function b64bytes(s){return Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0))}
+function hex(buf){return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function validateManifest(m){
+ if(!m||typeof m.version!=='string'||!/^\d+\.\d+\.\d+$/.test(m.version))throw Error('Versión inválida');
+ const name='LOLBITS-Cliente-'+m.version+'.exe';
+ if(m.file!==name||!Number.isSafeInteger(m.size)||m.size<1000000||m.size>150000000||!/^([a-f0-9]{64})$/.test(m.sha256))throw Error('Manifiesto inválido');
+ if(!Array.isArray(m.chunks)||m.chunks.length!==2||m.chunks[0]!==name+'.part1'||m.chunks[1]!==name+'.part2')throw Error('Paquete inválido');return m;
+}
+async function bounded(name,limit,exact=false,onChunk=()=>{}){
+ const r=await fetch(new URL(name,originBase),{cache:'no-store',credentials:'omit',redirect:'error'});if(!r.ok)throw Error('Servidor no disponible');
+ const out=new Uint8Array(limit);let n=0;
+ if(r.body&&r.body.getReader){const reader=r.body.getReader();try{while(true){const {done,value}=await reader.read();if(done)break;if(n+value.byteLength>limit)throw Error('Tamaño inesperado');out.set(value,n);n+=value.byteLength;onChunk(value.byteLength)}}finally{await reader.cancel().catch(()=>{})}}
+ else{const v=new Uint8Array(await r.arrayBuffer());if(v.length>limit)throw Error('Tamaño inesperado');out.set(v);n=v.length;onChunk(n)}
+ if(exact&&n!==limit)throw Error('Descarga incompleta');return out.subarray(0,n)
+}
+async function verifyManifest(raw,sig){
+ const key=await crypto.subtle.importKey('jwk',KEY,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+ if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,sig,raw))throw Error('Firma no válida');
+ return validateManifest(JSON.parse(new TextDecoder().decode(raw)))
+}
+async function getPackage(m,onProgress,onVerify=()=>{}){
+ const first=Math.floor(m.size/2),parts=[first,m.size-first],bin=new Uint8Array(m.size);let done=0,offset=0;
+ for(let i=0;i<2;i++){let data=await bounded(m.chunks[i],parts[i],true,n=>{done+=n;onProgress(done,m.size)});bin.set(data,offset);offset+=data.length}
+ await onVerify();
+ if(hex(await crypto.subtle.digest('SHA-256',bin))!==m.sha256)throw Error('El archivo no coincide con la publicación');
+ return bin;
+}
+const NO_COINCIDE='El archivo no coincide con la publicación';
+const mb=n=>(n/1000000).toFixed(1).replace('.',',');
+const pinta=()=>new Promise(r=>setTimeout(r,60));
+// Estados: comprobando, lista, descargando, verificando, hecho, error. El pulpo y el botón los siguen por CSS.
+function estado(nombre,rotulo,texto){
+ document.body.dataset.estado=nombre;$('rotulo').textContent=rotulo;$('status').textContent=texto;
+ const ocupado=['comprobando','descargando','verificando'].includes(nombre);$('download').disabled=ocupado;
+ $('avance').hidden=nombre!=='descargando';$('progress').hidden=!['descargando','verificando'].includes(nombre);
+}
+async function check(){
+ estado('comprobando','Comprobando versión…','Comprobando la firma de la publicación.');
+ try{
+  const [raw,sig]=await Promise.all([bounded('manifest.json',10000),bounded('manifest.sig',2048)]);
+  manifest=await verifyManifest(raw,b64bytes(new TextDecoder().decode(sig)));
+  $('version').textContent='Versión '+manifest.version;$('size').textContent=mb(manifest.size)+' MB';
+  $('sha').textContent=manifest.sha256;$('orden').textContent='Get-FileHash .\\'+manifest.file;
+  estado('lista','Descargar LOLBITS','Publicación verificada. No necesitas cuenta.');
+ }catch(e){manifest=null;$('version').textContent=$('size').textContent='';estado('error','Reintentar conexión','No se pudo comprobar la publicación. Revisa tu conexión y reintenta.')}
+}
+async function download(){
+ if(loading)return;const teniaFoco=document.activeElement===$('download');
+ if(!manifest){await check();if(teniaFoco)$('download').focus();return}
+ loading=true;$('save').hidden=true;$('progress').value=0;$('porcentaje').textContent='0 %';$('megas').textContent='';
+ estado('descargando','Descargando…','Descargando el instalador.');
+ try{
+  const m=manifest;const bin=await getPackage(m,(done,total)=>{const pct=Math.floor(100*done/total);$('progress').value=pct;$('porcentaje').textContent=pct+' %';$('megas').textContent=mb(done)+' de '+mb(total)+' MB'},
+   async()=>{estado('verificando','Verificando…','Comparando el SHA-256 con el de la publicación.');await pinta()});
+  if(blobURL)URL.revokeObjectURL(blobURL);blobURL=URL.createObjectURL(new Blob([bin],{type:'application/octet-stream'}));
+  const link=$('save');link.href=blobURL;link.download=m.file;link.hidden=false;link.click();
+  estado('hecho','Descargar otra vez','Listo: el SHA-256 coincide. Abre '+m.file+' desde tus descargas. Si no se ha guardado:');
+ }catch(e){
+  estado('error','Reintentar descarga',e&&e.message===NO_COINCIDE?'El archivo llegó dañado o no es el original. Lo hemos descartado sin guardarlo.':'Se cortó la descarga. No se ha guardado nada.');
+ }
+ finally{loading=false;if(teniaFoco)$('download').focus()}
+}
+$('download').addEventListener('click',download);window.addEventListener('pagehide',()=>{if(blobURL)URL.revokeObjectURL(blobURL)});check();
+
+// En el móvil no se puede instalar: la acción principal pasa a ser copiar el enlace para abrirlo en el PC.
+const ua=navigator.userAgent,movil=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(movil){
+ $('frase').textContent='Runas y objetos puestos solos en League of Legends. Se instala en un PC con Windows: copia el enlace y ábrelo allí.';
+ $('copiar').hidden=false;$('download').hidden=true;$('igualmente').hidden=false;
+}
+$('igualmente').addEventListener('click',()=>{$('igualmente').hidden=true;$('download').hidden=false;$('download').style.marginTop='22px';$('download').focus();download()});
+$('copiar').addEventListener('click',async()=>{
+ const enlace=originBase.href,rotulo=$('copiar').querySelector('span');
+ try{await navigator.clipboard.writeText(enlace);rotulo.textContent='Enlace copiado';$('status').textContent='Enlace copiado. Pégalo en el navegador de tu PC.';setTimeout(()=>rotulo.textContent='Copiar enlace',2500)}
+ catch{rotulo.textContent='Copiar enlace';$('url').value=enlace;$('url').hidden=false;$('url').focus();$('url').select();$('status').textContent='Mantén pulsado el enlace para copiarlo.'}
+});
+
+</script></body></html>
