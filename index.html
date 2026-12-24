@@ -2,133 +2,240 @@
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1c0d38">
 <title>LOLBITS para League of Legends en Windows</title>
-<meta name="description" content="LOLBITS pone tus runas y objetos en League of Legends, te sugiere vetos y puntúa tus partidas. Para Windows 10 y 11.">
-<link rel="icon" href="logo.ico">
+<meta name="description" content="Eliges campeón y LOLBITS te pone las runas y los objetos en League of Legends. Pruébalo aquí mismo. Para Windows 10 y 11.">
+<meta property="og:title" content="Eliges campeón. LOLBITS te equipa.">
+<meta property="og:description" content="Runas y objetos puestos solos en League of Legends. Pruébalo en la web.">
+<meta property="og:image" content="https://pan23o.github.io/lolbits/web/inicio.webp">
+<link rel="icon" href="logo.ico"><link rel="preload" as="image" href="web/iconos.webp"><link rel="preload" as="image" href="web/caras.webp">
 <style>
-:root{color-scheme:dark;--noche:#1c0d38;--tinta:#25083a;--violeta:#6a1fd0;--lila:#c9a6ff;--menta:#86f7bd;--claro:#fbf6ff;--suave:#d3c2ee;--rosa:#ff9ab8;
- --titulo:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--margen:clamp(20px,4.4vw,84px);
+:root{color-scheme:dark;--noche:#1c0d38;--fosa:#140829;--tinta:#25083a;--violeta:#6a1fd0;--lila:#c9a6ff;--menta:#86f7bd;--claro:#fbf6ff;--suave:#d9caf2;--rosa:#ff9ab8;--luz:#8fe05a;
+ --titulo:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--lado:clamp(18px,4.4vw,84px);
+ --muesca:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
  --gota:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v7h-1zM1 0h1v8h-1zM2 0h1v9h-1zM3 0h1v9h-1zM4 0h1v9h-1zM5 0h1v8h-1zM6 0h1v7h-1zM7 0h1v5h-1zM8 0h1v4h-1zM9 0h1v4h-1zM10 0h1v4h-1zM11 0h1v5h-1zM12 0h1v6h-1zM13 0h1v7h-1zM14 0h1v7h-1zM15 0h1v7h-1zM16 0h1v6h-1zM17 0h1v5h-1zM18 0h1v4h-1zM19 0h1v4h-1zM20 0h1v5h-1zM21 0h1v6h-1z'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--noche);color:var(--claro);font:18px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-img,svg{display:block}img{max-width:100%;height:auto}
-h1,h2{font-family:var(--titulo);font-weight:700;font-stretch:75%;letter-spacing:-.012em;line-height:.98;margin:0;text-wrap:balance}
-p{margin:0}
-:focus-visible{outline:4px solid var(--foco,#fff);outline-offset:4px;border-radius:4px}
-.salta{position:absolute;left:-999px}.salta:focus{left:16px;top:16px;z-index:9;background:#fff;color:#000;padding:8px 14px}
-
-.cabecera{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px var(--margen) 0;z-index:2}
-.marca{display:flex;align-items:center;gap:12px;font:700 26px/1 var(--titulo);letter-spacing:.01em}
-.marca svg{width:46px;height:41px}
-.cabecera a{color:var(--claro);text-underline-offset:5px;text-decoration-thickness:2px;padding:10px 0}
-
-/* Portada */
-.portada{position:relative;padding:66px var(--margen) 120px;background:linear-gradient(transparent calc(100% - 260px),var(--noche)),radial-gradient(ellipse 70% 85% at 74% 50%,#4b17a0 0,transparent 100%),var(--noche)}
-.portada .rejilla{display:grid;grid-template-columns:minmax(350px,25vw) 1fr;column-gap:clamp(36px,4vw,80px);}
-.portada h1{grid-column:1/-1;font-size:clamp(3rem,7.3vw,8.25rem);line-height:.92;padding:clamp(28px,3.2vw,56px) 0 clamp(26px,2.6vw,44px);position:relative;z-index:1}
-.portada h1 span{display:block}
-.escena-app{position:relative;margin-right:calc(var(--margen)*-1)}
-.escena-app img{width:100%;border-radius:18px 0 0 18px}
-.marco{box-shadow:0 0 0 6px var(--borde,var(--tinta)),0 16px 0 6px var(--borde,var(--tinta))}
-.pulpo{position:absolute;width:clamp(190px,22.5vw,400px);right:clamp(28px,5vw,110px);bottom:calc(100% - 1.6vw);aspect-ratio:37/33}
-.pulpo svg{width:100%;height:100%;overflow:visible}
-.cara{display:none}[data-estado=comprobando] .c-normal,[data-estado=lista] .c-normal,[data-estado=descargando] .c-baja,[data-estado=verificando] .c-mira,[data-estado=hecho] .c-lista,[data-estado=error] .c-error{display:inline}
-.pulpo svg{animation:bote 1.6s steps(1) infinite}
-[data-estado=descargando] .pulpo svg{animation-duration:.6s}[data-estado=error] .pulpo svg,[data-estado=verificando] .pulpo svg{animation:none}
-@keyframes bote{50%{transform:translateY(-2.7%)}}
-
-/* Descarga */
-.descarga{padding-top:clamp(20px,4.2vw,90px)}
-.frase{font-size:clamp(1.15rem,1.45vw,1.5rem);line-height:1.35;margin-bottom:26px;max-width:24em}
-.boton{appearance:none;border:0;font:700 clamp(1.45rem,1.8vw,1.8rem)/1.1 var(--titulo);font-stretch:85%;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:76px;padding:16px 22px;background:var(--menta);color:#10261c;border-radius:10px;box-shadow:0 8px 0 #2c9d68;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s,background .15s}
-.boton svg{width:30px;height:30px;flex:none}
-.boton:hover{background:#a9ffd3}.boton:active{transform:translateY(6px);box-shadow:0 2px 0 #2c9d68}
-.boton:disabled{background:#4c3a72;color:#efe6ff;box-shadow:0 8px 0 #2f2150;cursor:progress;transform:none}
-[data-estado=error] .boton.principal{background:var(--rosa);color:#3a0620;box-shadow:0 8px 0 #a83a62}
-.ficha{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:26px;color:var(--suave);font-size:1rem}
-.ficha span{white-space:nowrap}
-.panel{margin-top:24px;min-height:112px}
-.linea{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:27px}
-#porcentaje{font:700 2.6rem/1 var(--titulo);font-variant-numeric:tabular-nums}
-progress{appearance:none;display:block;width:100%;height:22px;border:0;background:#3b2467;margin:0 0 12px;
- -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent calc(5% - 4px) 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent calc(5% - 4px) 5%)}
-progress::-webkit-progress-bar{background:#3b2467}progress::-webkit-progress-value{background:var(--menta)}progress::-moz-progress-bar{background:var(--menta)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--noche)}
+body{margin:0;color:var(--claro);font:18px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,svg,canvas{display:block}img{max-width:100%;height:auto}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,.boton,.quien b,output,.rango b{font-family:var(--titulo);font-weight:700;font-stretch:75%;letter-spacing:-.012em}
+h1,h2{line-height:.96;text-wrap:balance}
+section h2{font-size:clamp(2.6rem,5.8vw,6.2rem)}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:4px}
 [hidden]{display:none!important}
-#status{font-size:1rem;overflow-wrap:anywhere}
-.enlace{background:none;border:0;padding:8px 0;font:inherit;font-size:1rem;color:var(--menta);text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
-#save{display:inline-block;margin-top:4px}
-#url{width:100%;margin-top:14px;font:inherit;font-size:1rem;padding:12px;background:#2b1650;color:#fff;border:2px solid #8f63d6;border-radius:8px}
+.salta{position:fixed;left:-999px;z-index:9}.salta:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 14px}
+section{position:relative;padding:clamp(80px,9vw,160px) var(--lado)}
+.cuenta p{font-size:clamp(1.1rem,1.4vw,1.4rem);line-height:1.42;margin-top:22px;max-width:28em}
+.ic,.cr{display:block;aspect-ratio:1;background-repeat:no-repeat}
+.ic{background-image:url(web/iconos.webp)}.cr{background-image:url(web/caras.webp);image-rendering:pixelated}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
 
-/* Escenas */
-.escena{position:relative;padding:clamp(120px,10vw,170px) var(--margen) clamp(72px,6.4vw,120px);background:var(--fondo);color:var(--texto,var(--claro))}
-.escena::before{content:"";position:absolute;left:0;right:0;top:-8px;height:75px;background:var(--previo);-webkit-mask:var(--gota) 0 0/176px 80px repeat-x;mask:var(--gota) 0 0/176px 80px repeat-x}
-.dentro{max-width:1752px;margin:auto;display:grid;align-items:center;gap:clamp(36px,5vw,96px)}
-.escena h2{font-size:clamp(2.6rem,5.4vw,6rem)}
-.escena .pie{font-size:clamp(1.05rem,1.3vw,1.3rem);margin-top:20px;max-width:26em}
-.escena .marco{border-radius:16px}
-.lila{--fondo:var(--lila);--texto:var(--tinta);--foco:var(--tinta)}.noche{--fondo:var(--noche)}.violeta{--fondo:var(--violeta)}.menta{--fondo:var(--menta);--texto:#0d2a1f;--foco:#0d2a1f}
-.equipar .dentro{grid-template-columns:5fr 7fr}
-.pila{display:grid;gap:44px}.pila .corto{width:78%;justify-self:end}
-.rival .dentro{grid-template-columns:7fr 5fr}
-.rival{--borde:#8a4be8}.cruce{display:grid;gap:44px}.cruce .rivales{width:100%}
-.compra .dentro,.duos .dentro{grid-template-columns:5fr 7fr}
-.nota .dentro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(36px,4vw,64px)}
-.escala{width:100%;display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(3px,.6vw,10px);margin:0;padding:0;list-style:none}
-.escala li{display:flex;flex-direction:column;justify-content:flex-end;font:700 clamp(1.05rem,3vw,3.2rem)/1 var(--titulo);color:#170728}
-details{min-width:0}.escala b{display:grid;place-items:center;background:var(--c);height:clamp(44px,6.4vw,110px)}
-.escala svg{width:min(150%,190px);aspect-ratio:37/33;align-self:center;margin-bottom:-1%}
-.nota{--borde:#8a4be8}.nota .marco{width:min(100%,1120px)}
-.jungla .dentro{grid-template-columns:6fr 6fr}.jungla img{width:min(100%,720px)}
+/* La isla: el pulpo cuenta lo que está haciendo, como en la barra de la app. */
+.isla{position:fixed;z-index:6;top:12px;left:50%;transform:translateX(-50%);height:52px;background:#32176a;clip-path:var(--muesca);overflow:hidden;transition:width .28s cubic-bezier(.3,1.4,.5,1)}
+.isla-dentro{display:flex;align-items:center;gap:12px;height:52px;width:max-content;max-width:calc(100vw - 24px);padding:0 18px 0 12px}
+.cabeza{width:40px;height:36px;flex:none}
+.isla p{font:700 1.15rem/1.5 var(--titulo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isla-baja{display:none;font:700 1.1rem/1 var(--titulo);background:var(--menta);color:#10261c;text-decoration:none;padding:9px 14px;margin-right:-6px}
+.bajado .isla-baja{display:block}
+.isla-baja:hover{background:#b4ffd8}.isla-baja:focus-visible{outline-offset:-4px;outline-color:#10261c}
+
+.boton{appearance:none;border:0;font-size:clamp(1.4rem,1.7vw,1.75rem);line-height:1.1;font-stretch:85%;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:70px;padding:14px 28px;background:var(--menta);color:#10261c;border-radius:10px;box-shadow:0 8px 0 #2c9d68;text-decoration:none;transition:transform .08s,box-shadow .08s,background .15s}
+.boton svg{width:30px;height:30px;flex:none}
+.boton:hover{background:#b4ffd8}.boton:active{transform:translateY(6px);box-shadow:0 2px 0 #2c9d68}
+.boton:disabled{background:#4c3a72;color:#efe6ff;box-shadow:0 8px 0 #2f2150;cursor:progress;transform:none}
+[data-estado=error] .boton.principal,.boton.muere{background:var(--rosa);color:#3a0620;box-shadow:0 8px 0 #a83a62}
+.boton.muere{margin-top:32px}.boton.muere:hover{background:#ffc0d3}.boton.muere:active{box-shadow:0 2px 0 #a83a62}
+.boton.oscuro{margin-top:32px;background:#0d2a1f;color:var(--menta);box-shadow:0 8px 0 #05140e}.boton.oscuro:active{box-shadow:0 2px 0 #05140e}
+
+/* Portada: es una selección de campeón que funciona. */
+.portada{min-height:min(100svh,1080px);display:flex;flex-direction:column;padding-top:clamp(84px,11vh,132px);padding-bottom:36px;overflow:clip}
+#arte{position:absolute;z-index:-1;right:0;top:0;width:min(78vw,1500px);height:calc(100% - 90px);-webkit-mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(#000 52%,transparent 96%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(#000 52%,transparent 96%);mask-composite:intersect}
+.yatengo{position:absolute;right:var(--lado);top:20px;padding:8px 12px;background:#140829b8}
+.portada h1{font-size:clamp(2.7rem,min(7.6vw,13.500vh),8.4rem);line-height:.9;text-shadow:0 4px 0 #1c0d38a6}
+.portada h1 span{display:block}
+.descarga{width:min(100%,430px);margin-top:clamp(16px,2.6vh,32px);scroll-margin-top:90px}.descarga:focus{outline:0}
+.descarga .boton{width:100%}
+.frase{font-size:clamp(1.15rem,1.4vw,1.4rem);line-height:1.35;margin-bottom:18px;text-shadow:0 1px 12px var(--noche)}
+.ficha{display:flex;flex-wrap:wrap;gap:2px 20px;color:var(--suave);font-size:1rem}.ficha span{white-space:nowrap}
+.panel{margin-top:20px}
+.linea{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+#porcentaje{font:700 2.2rem/1 var(--titulo);font-variant-numeric:tabular-nums}
+progress{appearance:none;display:block;width:100%;height:18px;border:0;background:#3b2467;margin:4px 0 8px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent calc(5% - 4px) 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent calc(5% - 4px) 5%)}
+progress::-webkit-progress-bar{background:#3b2467}progress::-webkit-progress-value{background:var(--menta)}progress::-moz-progress-bar{background:var(--menta)}
+#status{font-size:1rem;overflow-wrap:anywhere}
+.enlace{background:none;border:0;padding:8px 0;font-size:1rem;color:var(--menta);text-decoration:underline;text-align:left}
+#save{display:inline-block}
+#url{width:100%;margin-top:14px;font-size:1rem;padding:12px;background:#2b1650;color:#fff;border:2px solid #8f63d6;border-radius:8px}
+.seleccion{margin-top:auto;padding-top:26px}
+.elegir{display:flex;gap:10px;margin-left:clamp(150px,14vw,232px);margin-bottom:14px}
+.elegir button{all:unset;box-sizing:border-box;cursor:pointer;width:clamp(48px,4.6vw,70px);background:var(--fosa);padding:4px;transition:translate .12s}
+.elegir button:hover{translate:0 -6px}
+.elegir button[aria-checked=true]{background:var(--luz);translate:0 -10px}
+.elegir button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.equipo{position:relative;display:grid;grid-template-columns:clamp(134px,12.600vw,216px) minmax(120px,auto) auto 1fr;gap:clamp(16px,2.4vw,46px);align-items:center;background:var(--fosa);padding:18px 26px 20px 0;min-height:132px;box-shadow:0 -4px 0 var(--luz);transition:box-shadow .3s}
+.pulpo{align-self:end;position:relative;height:110px;margin-left:14px}
+.pulpo svg{position:absolute;bottom:-14px;left:0;width:100%;aspect-ratio:37/33;overflow:visible;animation:bote 1.6s steps(1) infinite}
+.equipo[data-listo=no] .pulpo svg{animation-duration:.24s}
+[data-estado=error] .pulpo svg{animation:none}
+@keyframes bote{50%{transform:translateY(-3%)}}
+.quien b{display:block;font-size:clamp(1.7rem,2.5vw,2.7rem);line-height:1}
+.quien span{color:var(--suave);font-size:1rem}
+.equipo .grupo h2{font:400 1rem/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;white-space:nowrap;letter-spacing:0;color:var(--suave);margin-bottom:10px}
+.grupo ul,.grupo ol{display:flex;gap:8px}
+.grupo li{position:relative;width:clamp(38px,3.7vw,58px);aspect-ratio:1;background:#2c1a4e;flex:none}
+.runas li{width:clamp(30px,2.7vw,42px);border-radius:50%}.runas li:first-child{width:clamp(38px,3.7vw,58px)}.runas ul{align-items:center}
+.runas .ic{border-radius:50%}
+.objetos li::after{content:attr(data-n);position:absolute;left:-4px;top:-6px;min-width:20px;font:700 15px/20px var(--titulo);text-align:center;background:var(--lila);color:var(--tinta)}
+.grupo .ic{width:100%;height:100%}
+.clac{animation:clac .22s steps(3)}
+@keyframes clac{0%{box-shadow:0 0 0 6px #fff}50%{box-shadow:0 0 0 4px var(--luz)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* La app, apoyada en la mesa: se levanta al bajar. */
+.programa{padding-top:clamp(40px,5vw,80px);padding-bottom:clamp(30px,4vw,70px);perspective:1500px}
+.inclina{max-width:1420px;margin:auto;transform:rotateX(calc(var(--cae,26)*1deg)) scale(calc(1 - var(--cae,26)*.004));transform-origin:50% 100%}
+.inclina img{width:100%;border-radius:16px;box-shadow:0 0 0 6px var(--fosa),0 22px 0 6px var(--fosa),0 60px 120px color-mix(in srgb,var(--luz) 34%,transparent)}
+
+.rival,.partida,.maestria,.jungla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,110px);align-items:center}
+.lineas{display:flex;gap:8px;margin-top:34px}
+.lineas button{border:0;background:var(--fosa);padding:12px 22px;font:700 1.2rem/1 var(--titulo)}
+.lineas button:hover{background:#38206a}.lineas button[aria-pressed=true]{background:var(--lila);color:var(--tinta)}
+.caras{display:flex;gap:10px;margin-top:14px}
+.caras button{border:0;padding:5px;background:var(--fosa);width:clamp(64px,6.6vw,104px)}
+.caras button:hover{background:#6b42b5}.caras button[aria-pressed=true]{background:var(--rosa)}
+.duelo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(18px,2.4vw,44px);align-items:center}
+.enemigo .cr{width:100%;box-shadow:0 0 0 8px var(--fosa),0 0 0 14px var(--rosa)}
+.enemigo b{display:block;margin-top:30px;font:700 clamp(1.5rem,2.2vw,2.4rem)/1 var(--titulo);text-align:center}
+#opciones{display:grid;gap:14px}
+#opciones li{display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center;background:var(--fosa);padding:12px;box-shadow:-6px 0 0 var(--menta)}
+#opciones .cr{width:72px;grid-row:1/3}
+#opciones b{font:700 1.55rem/1 var(--titulo);align-self:end}
+#opciones span{display:flex;align-items:center;gap:8px;color:var(--suave);font-size:1rem;line-height:1.15;align-self:start}
+#opciones .ic{width:30px;flex:none;border-radius:50%}
+.entra{animation:entra .3s steps(5) both;animation-delay:calc(var(--n)*70ms)}
+@keyframes entra{from{transform:translateX(60px);opacity:0}}
+
+/* Escenas de color, con la gota de siempre. */
+.escena{--an:176px;--al:80px;background:var(--fondo);color:var(--texto,var(--claro));padding-top:clamp(130px,11vw,190px);padding-bottom:clamp(150px,13vw,220px);
+ -webkit-mask:var(--gota) 0 0/var(--an) var(--al) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--al) + 1px) no-repeat,var(--gota) 0 100%/var(--an) var(--al) repeat-x;-webkit-mask-composite:xor,source-over;
+ mask:var(--gota) 0 0/var(--an) var(--al) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--al) + 1px) no-repeat,var(--gota) 0 100%/var(--an) var(--al) repeat-x;mask-composite:exclude,add}
+.lila{--fondo:var(--lila);--texto:var(--tinta)}.violeta{--fondo:var(--violeta)}.menta{--fondo:var(--menta);--texto:#0d2a1f}
+.lila :focus-visible,.menta :focus-visible{outline-color:var(--tinta)}
+
+/* La ventanita de partida */
+.mini{justify-self:center;width:min(100%,600px);background:#171022;color:var(--claro);padding:20px;box-shadow:0 0 0 6px var(--tinta),0 18px 0 6px var(--tinta)}
+.mini-ya{display:grid;grid-template-columns:clamp(64px,7vw,96px) 1fr auto;gap:16px;align-items:center}
+.mini-ya .ic{box-shadow:0 0 0 4px var(--menta)}
+.mini small{display:block;font-size:.95rem;color:var(--menta);font-weight:600}
+.mini-ya b{display:block;font:700 clamp(1.4rem,2vw,1.9rem)/1.1 var(--titulo)}.mini-ya span{color:#b9acd0;font-size:1rem}
+.mini-ya em{font:700 2rem/1 var(--titulo);background:var(--lila);color:var(--tinta);padding:10px 14px;text-align:center}.mini-ya em small{color:var(--tinta);font:600 .95rem/1.2 "Segoe UI",system-ui,sans-serif}
+#ruta{display:flex;gap:12px;margin:22px 0 0}#ruta li{flex:1;max-width:76px;background:#3a2b58;padding:3px}#ruta li:first-child{background:var(--lila)}#ruta .nuevo{background:var(--menta);animation:clac .4s steps(4)}
+.mini-mal{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:20px;border-top:2px solid #3a2b58;padding-top:18px;min-height:88px}
+.mini-mal p b,.mini-mal p span{display:block}.mini-mal p b{font-size:1.15rem}.mini-mal p span{color:#b9acd0;font-size:1rem}
+#aguante{display:flex;gap:10px}#aguante button{border:0;background:var(--rosa);padding:4px;width:68px}#aguante button:hover{background:#fff}
+.golpe{animation:golpe .3s steps(6)}
+@keyframes golpe{20%{transform:translate(-10px,4px)}45%{transform:translate(9px,-3px)}70%{transform:translate(-5px,2px)}}
+
+/* Nota */
+.nota{text-align:center;padding-top:clamp(110px,10vw,180px)}
+.marcador{position:relative;max-width:1320px;margin:clamp(110px,15vw,240px) auto 0}
+.barras{display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(3px,.6vw,10px);align-items:end;height:clamp(70px,10vw,160px)}
+.barras i{height:calc(30% + var(--n)*7%);background:#3b2467;display:grid;place-items:end center;font:700 clamp(1rem,2.4vw,2.6rem)/1.3 var(--titulo);color:#8f78bd;transition:background .15s steps(2)}
+.barras i.si{background:var(--c);color:#170728}
+.corre{position:absolute;z-index:1;transition:left .35s steps(9),bottom .35s steps(9),top .35s steps(9)}
+.corre svg{width:100%;aspect-ratio:37/33;overflow:visible;animation:bote .8s steps(1) infinite}
+.nota .corre{width:clamp(90px,14.500vw,220px);translate:-50% 0;left:calc((var(--v) + .5)/11*100%);bottom:calc((30% + var(--v)*7%)*1)}
+.mandos{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:20px clamp(22px,3vw,52px);align-items:end;max-width:1320px;margin:44px auto 0;text-align:left}
+output{font-size:clamp(4.500rem,8vw,8.500rem);line-height:.8;font-variant-numeric:tabular-nums;color:var(--c);min-width:1.9em}
+label{font-size:1.1rem}label b{font-family:var(--titulo);font-size:1.5rem}
+input[type=range]{appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:linear-gradient(#0000 16px,#0d0420 16px 28px,#0000 28px);cursor:grab}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:40px;background:var(--menta);border:4px solid #10261c;border-radius:0}
+input[type=range]::-moz-range-thumb{width:22px;height:34px;background:var(--menta);border:4px solid #10261c;border-radius:0}
+.letra{color:var(--suave);font-size:1rem;margin-top:34px}
+
+/* Maestría */
+.nivel{display:block;margin-top:34px;max-width:560px}.nivel span{font:700 1.5rem/1 var(--titulo)}.nivel b{font-size:2.6rem}
+.medallas{display:flex;gap:clamp(8px,1.4vw,22px);margin-top:26px;flex-wrap:wrap}
+.medallas button{border:0;background:none;padding:0;width:clamp(76px,8vw,122px);text-align:center;font-size:1rem;line-height:1.2}
+.medallas button:hover img{translate:0 -6px}.medallas img{width:100%;aspect-ratio:1;object-fit:contain}
+.rango{text-align:center}.rango img{width:min(100%,520px);height:auto;margin:auto}
+.rango b{display:block;font-size:clamp(2.6rem,5vw,5rem);line-height:1}
+.sube{animation:sube .4s steps(6)}
+@keyframes sube{0%{transform:scale(.7)}50%{transform:scale(1.14)}}
+
+/* Todos */
+.todos{padding-left:0;padding-right:0;overflow:clip;padding-top:clamp(110px,10vw,180px)}
+.todos .cuenta{padding:0 var(--lado);display:flex;flex-wrap:wrap;gap:26px 60px;align-items:end;justify-content:space-between}
+.busca{font-size:1.1rem}.busca input{display:block;width:min(100%,330px);margin-top:8px;padding:14px 16px;font-size:1.2rem;background:var(--fosa);border:0;box-shadow:0 5px 0 var(--menta);border-radius:0}
+.busca input::placeholder{color:#a892cf}
+.cintas{margin-top:46px;display:grid;gap:12px}
+.cintas div{display:flex;gap:12px;width:max-content;translate:calc(var(--x,0)*1px) 0;will-change:translate}
+.cintas .cr{width:clamp(58px,6vw,92px);flex:none;cursor:pointer}.cintas .cr:hover{box-shadow:0 0 0 5px var(--menta)}.cintas .cr.on{box-shadow:0 0 0 5px var(--menta)}
+.carta{margin:40px var(--lado) 0;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,50px);align-items:center;background:var(--fosa);padding:24px;min-height:176px}
+.carta>.cr{width:clamp(96px,10vw,150px)}
+.carta h3{font:700 clamp(1.8rem,3vw,3rem)/1 var(--titulo);margin:0 0 8px}.carta p{color:var(--suave)}
+.carta ul{display:grid;gap:10px}.carta li{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:center;font-size:1rem;line-height:1.3}
+.carta li button{border:0;padding:0;background:none;width:50px}
+
+/* Jungla */
+.mapa{position:relative;width:min(100%,640px);justify-self:center;box-shadow:0 0 0 6px #0d2a1f,0 18px 0 6px #0d2a1f}
+.mapa>svg{width:100%}
+#campos li{position:absolute;left:calc(var(--px)*1%);top:calc(var(--py)*1%);translate:-50% -50%;min-width:34px;padding:0 8px;font:700 1.05rem/34px var(--titulo);text-align:center;background:#e5d4ff;color:var(--tinta)}
+#campos li.hecho{background:#0d2a1f;color:var(--menta)}
+.mapa .corre{width:17%;translate:-50% -92%;left:9%;top:91%;transition-duration:.6s}
 
 /* Instalar */
-.instalar .dentro{grid-template-columns:minmax(0,1fr);gap:clamp(40px,4.4vw,72px)}
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px);margin:0;padding:0;list-style:none}
-.pasos svg{color:var(--menta);width:clamp(110px,13vw,200px);height:auto;margin-bottom:22px}
-.pasos svg{transform:translateX(-6.25%)}
-.pasos b{display:block;font:700 clamp(1.5rem,2.2vw,2.3rem)/1.05 var(--titulo)}
-.pasos span{color:var(--suave)}
-.aviso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:start;max-width:920px;border-top:4px solid var(--lila);padding-top:26px}
-.aviso svg{width:64px;height:auto}
-.aviso strong{font:700 1.45rem/1.2 var(--titulo)}
-details{margin-top:12px}summary{cursor:pointer;color:var(--menta);padding:8px 0;width:max-content;max-width:100%}
-code{font:15px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;display:block;background:#0f0520;padding:12px 14px;border-radius:6px;margin:6px 0 12px}
-.instalar .boton{max-width:420px}
-.yala .dentro{grid-template-columns:auto 1fr;justify-content:start}
-.yala .mini{width:clamp(130px,17vw,280px);aspect-ratio:37/33}.yala.escena{padding-bottom:clamp(64px,6vw,110px)}
-.final{position:relative;background:#120627;color:var(--suave);padding:44px var(--margen);font-size:1rem}
-.final .dentro{grid-template-columns:1fr auto;gap:24px 60px;align-items:start}.final p{max-width:46em}.final a{color:var(--claro);text-underline-offset:4px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px);margin-top:clamp(34px,4vw,64px)}
+.pasos li{display:flex;align-items:center;gap:20px}.pasos svg{color:var(--menta);width:clamp(76px,7.500vw,120px);flex:none}
+.pasos b{display:block;font:700 clamp(1.5rem,2.1vw,2.2rem)/1.05 var(--titulo)}.pasos span{color:var(--suave)}
+.dudas{margin:clamp(40px,5vw,80px) 0 46px;max-width:900px}
+details{background:var(--fosa);margin-top:10px;padding:0 22px;scroll-margin-top:90px}
+summary{cursor:pointer;padding:18px 0;font:700 1.35rem/1.2 var(--titulo)}summary::marker{color:var(--menta)}details p{padding-bottom:18px;max-width:44em}
+code{font:15px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;display:block;background:#0b0318;padding:12px 14px;margin:0 0 16px}
+footer{background:#120627;color:var(--suave);padding:44px var(--lado);font-size:1rem;display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}footer p{max-width:46em}
 
-@media(min-width:861px) and (max-height:760px){.portada h1{font-size:clamp(3rem,6.2vw,6rem)}}
+@media(min-width:861px) and (max-height:780px){.portada{padding-top:66px;padding-bottom:18px}.portada h1{font-size:clamp(2.7rem,min(7vw,12.200vh),7rem)}.descarga .boton{min-height:58px}.frase{margin-bottom:12px}.panel{margin-top:14px}.descarga{margin-top:12px}.seleccion{padding-top:16px}.equipo{min-height:0;padding-top:12px;padding-bottom:12px}.pulpo{height:86px}}
+@media(max-width:1100px){.equipo{grid-template-columns:140px 1fr auto;padding-right:18px}.pulpo{grid-row:1/3}.objetos{grid-column:2/4}.elegir{margin-left:160px}.portada{min-height:0}}
 @media(max-width:860px){
- .portada{padding-bottom:84px}
- .portada .rejilla{grid-template-columns:1fr}
- .portada h1{font-size:clamp(2.3rem,12.3vw,6rem);padding:26px 0 18px}
- .descarga{padding-top:0}
- .panel{min-height:0}
- .escena-app{margin:calc(38vw + 8px) 0 0}.escena-app img{border-radius:14px}.pulpo{width:46vw;max-width:300px;right:50%;transform:translateX(50%);bottom:calc(100% - 3vw)}
- .escena .dentro{grid-template-columns:minmax(0,1fr)}.rival .texto,.jungla .texto{order:-1}
- .pila{gap:36px}.pila .corto{width:100%}
- .cruce{gap:36px}.cruce .rivales{width:100%}
- .escala svg{width:210%}
- .pasos{grid-template-columns:1fr;gap:34px}.pasos li{display:grid;grid-template-columns:96px 1fr;column-gap:22px;align-items:center}.pasos svg{width:96px;margin:0;grid-row:1/3}.pasos b{align-self:end}.pasos span{align-self:start}
- .aviso svg{width:44px}.aviso{column-gap:16px}
- .final .dentro{grid-template-columns:1fr}
+ .rival,.partida,.maestria,.jungla{grid-template-columns:minmax(0,1fr)}
+ .jungla .cuenta{order:-1}.yatengo{display:none}
+ .portada{padding-top:84px}.portada h1{font-size:clamp(2.4rem,12.200vw,6rem)}
+ #arte{width:100%;height:560px;-webkit-mask:linear-gradient(#0008,#000 40%,transparent);mask:linear-gradient(#0008,#000 40%,transparent);-webkit-mask-composite:source-over;opacity:.62}
+ .descarga{width:100%}
+ .elegir{margin-left:0;display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.elegir button{width:auto;padding:3px}
+ .equipo{grid-template-columns:96px minmax(0,1fr);padding:16px 14px 18px 0;gap:14px 12px}.pulpo{grid-row:1;height:76px;margin-left:6px}
+ .runas,.objetos{grid-column:1/-1;padding-left:14px}.grupo li,.runas li:first-child{width:min(48px,13.500vw)}.runas li{width:min(38px,11vw)}
+ .caras button{flex:1;width:auto}
+ .mandos{grid-template-columns:1fr;gap:14px}output{text-align:center}
+ .marcador{margin-top:110px}
+ .carta{grid-template-columns:auto minmax(0,1fr)}.carta ul{grid-column:1/-1}
+ .pasos{grid-template-columns:1fr}.escena{--an:110px;--al:50px;padding-top:104px;padding-bottom:124px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulpo svg{animation:none!important}.boton{transition:none}}
+@media(max-width:480px){.duelo{grid-template-columns:1fr}.enemigo{display:flex;align-items:center;gap:24px;padding:10px 14px}.enemigo .cr{width:92px}.enemigo b{margin:0}.mini{padding:14px}.mini-ya{gap:12px}#ruta{gap:6px}.mini-mal{gap:12px}#aguante button{width:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.inclina{transform:none}}
+
 </style></head>
 <body data-estado="comprobando">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pulpo" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#3a0238" d="M22 5h6v1h-6zM16 6h6v1h-6zM29 6h1v1h-1zM12 7h4v1h-4zM30 7h2v1h-2zM11 8h1v1h-1zM27 8h1v1h-1zM32 8h1v1h-1zM10 9h2v1h-2zM22 9h6v1h-6zM33 9h1v1h-1zM16 10h5v1h-5zM28 10h1v1h-1zM33 10h1v1h-1zM9 11h1v1h-1zM13 11h2v1h-2zM18 11h7v1h-7zM29 11h1v1h-1zM33 11h2v1h-2zM8 12h1v1h-1zM13 12h1v1h-1zM16 12h11v1h-11zM30 12h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM14 13h2v1h-2zM27 13h2v1h-2zM31 13h1v1h-1zM7 14h1v1h-1zM14 14h2v1h-2zM27 14h2v1h-2zM31 14h1v1h-1zM34 14h3v1h-3zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM29 15h2v1h-2zM37 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM29 16h1v1h-1zM38 16h1v1h-1zM6 17h1v1h-1zM10 17h2v1h-2zM29 17h1v1h-1zM6 18h1v1h-1zM9 18h3v1h-3zM29 18h1v1h-1zM5 19h2v1h-2zM11 19h1v1h-1zM29 19h1v1h-1zM12 20h1v1h-1zM29 20h1v1h-1zM4 21h1v1h-1zM12 21h1v1h-1zM39 21h1v1h-1zM12 22h1v1h-1zM30 23h1v1h-1zM38 23h1v1h-1zM13 24h1v1h-1zM30 24h1v1h-1zM4 25h1v1h-1zM13 25h1v1h-1zM31 25h1v1h-1zM33 25h4v1h-4zM4 26h1v1h-1zM13 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM12 27h1v1h-1zM32 27h2v1h-2zM5 28h2v1h-2zM10 28h2v1h-2zM33 28h2v1h-2zM7 29h3v1h-3zM34 29h1v1h-1zM8 30h1v1h-1zM34 30h1v1h-1zM8 31h1v1h-1zM34 31h1v1h-1zM9 32h1v1h-1zM33 32h1v1h-1zM9 33h2v1h-2zM15 33h2v1h-2zM26 33h2v1h-2zM32 33h2v1h-2zM10 34h1v1h-1zM14 34h1v1h-1zM17 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM32 34h1v1h-1zM11 35h3v1h-3zM17 35h2v1h-2zM24 35h1v1h-1zM29 35h3v1h-3zM19 36h1v1h-1zM23 36h2v1h-2zM20 37h3v1h-3z"/><path fill="#e9b8fb" d="M22 6h1v1h-1zM24 6h2v1h-2zM16 7h2v1h-2zM19 7h4v1h-4zM12 8h3v1h-3zM16 8h1v1h-1zM10 11h1v1h-1zM9 12h1v1h-1zM8 13h1v1h-1zM18 14h2v1h-2zM16 15h1v1h-1zM19 15h1v1h-1zM35 15h1v1h-1zM32 18h1v1h-1zM6 20h3v1h-3zM6 21h1v1h-1zM18 33h1v1h-1zM24 33h1v1h-1zM24 34h1v1h-1z"/><path fill="#c266ff" d="M23 6h1v1h-1zM26 6h1v1h-1zM24 7h6v1h-6zM18 8h6v1h-6zM28 8h3v1h-3zM14 9h5v1h-5zM29 9h3v1h-3zM11 10h3v1h-3zM30 10h2v1h-2zM11 11h1v1h-1zM31 11h2v1h-2zM10 12h2v1h-2zM9 13h2v1h-2zM18 13h1v1h-1zM32 13h2v1h-2zM9 14h1v1h-1zM16 14h1v1h-1zM8 15h2v1h-2zM14 16h1v1h-1zM36 16h1v1h-1zM7 17h3v1h-3zM35 17h1v1h-1zM13 18h1v1h-1zM34 18h1v1h-1zM9 20h1v1h-1zM9 21h1v1h-1zM4 22h1v1h-1zM9 22h1v1h-1zM34 22h1v1h-1zM9 23h1v1h-1zM33 23h4v1h-4zM9 24h1v1h-1zM9 25h1v1h-1zM10 26h1v1h-1zM30 26h1v1h-1zM8 27h2v1h-2zM31 27h1v1h-1zM12 29h1v1h-1zM16 31h1v1h-1zM26 31h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM13 33h1v1h-1zM29 33h3v1h-3zM23 34h1v1h-1zM19 35h1v1h-1zM23 35h1v1h-1zM20 36h3v1h-3z"/><path fill="#7a10cf" d="M27 6h1v1h-1zM31 8h1v1h-1zM13 16h1v1h-1zM30 16h2v1h-2zM9 19h2v1h-2zM13 21h1v1h-1zM14 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM28 22h2v1h-2zM37 22h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM23 23h1v1h-1zM28 23h1v1h-1zM15 24h13v1h-13zM15 25h4v1h-4zM24 25h3v1h-3z"/><path fill="#4d0f63" d="M28 6h1v1h-1zM26 8h1v1h-1zM21 9h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM34 12h1v1h-1zM16 13h2v1h-2zM25 13h2v1h-2zM11 14h1v1h-1zM7 16h1v1h-1zM31 17h1v1h-1zM38 17h1v1h-1zM35 18h3v1h-3zM7 19h1v1h-1zM34 19h2v1h-2zM37 19h2v1h-2zM36 20h1v1h-1zM38 20h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM35 21h1v1h-1zM37 21h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM35 22h1v1h-1zM5 23h2v1h-2zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM4 24h2v1h-2zM7 24h1v1h-1zM31 24h3v1h-3zM5 25h2v1h-2zM8 25h1v1h-1zM32 25h1v1h-1zM5 26h4v1h-4zM11 26h2v1h-2zM11 27h1v1h-1zM9 28h1v1h-1z"/><path fill="#fdf1ff" d="M18 7h1v1h-1zM15 8h1v1h-1zM17 15h2v1h-2zM15 16h2v1h-2zM34 16h2v1h-2zM33 17h1v1h-1zM14 18h1v1h-1z"/><path fill="#d68dff" d="M23 7h1v1h-1zM17 8h1v1h-1zM12 9h2v1h-2zM32 12h2v1h-2zM8 14h1v1h-1zM17 14h1v1h-1zM15 15h1v1h-1zM33 15h2v1h-2zM33 16h1v1h-1zM14 17h3v1h-3zM32 17h1v1h-1zM34 17h1v1h-1zM36 17h2v1h-2zM33 18h1v1h-1zM32 19h2v1h-2zM33 20h1v1h-1zM5 21h1v1h-1zM7 21h2v1h-2zM33 21h1v1h-1zM33 22h1v1h-1zM9 26h1v1h-1zM6 27h2v1h-2zM30 27h1v1h-1zM30 28h2v1h-2zM10 29h2v1h-2zM30 29h3v1h-3zM10 30h1v1h-1zM32 30h1v1h-1zM10 31h1v1h-1zM32 31h1v1h-1zM18 34h2v1h-2z"/><path fill="#b645fb" d="M24 8h1v1h-1zM19 9h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM19 13h6v1h-6zM10 14h1v1h-1zM20 14h2v1h-2zM25 14h2v1h-2zM32 14h1v1h-1zM20 15h2v1h-2zM27 15h1v1h-1zM36 15h1v1h-1zM9 16h1v1h-1zM17 16h5v1h-5zM37 16h1v1h-1zM13 17h1v1h-1zM17 17h4v1h-4zM7 18h1v1h-1zM12 18h1v1h-1zM15 18h3v1h-3zM8 19h1v1h-1zM12 19h4v1h-4zM5 20h1v1h-1zM13 20h1v1h-1zM32 20h1v1h-1zM34 21h1v1h-1zM8 22h1v1h-1zM38 22h1v1h-1zM37 23h1v1h-1zM34 24h3v1h-3zM31 26h1v1h-1zM5 27h1v1h-1zM29 27h1v1h-1zM7 28h1v1h-1zM12 28h1v1h-1zM29 28h1v1h-1zM13 29h1v1h-1zM29 29h1v1h-1zM11 30h3v1h-3zM30 30h2v1h-2zM11 31h3v1h-3zM15 31h1v1h-1zM30 31h2v1h-2zM10 32h4v1h-4zM15 32h2v1h-2zM26 32h2v1h-2zM31 32h2v1h-2zM11 33h2v1h-2z"/><path fill="#681c8e" d="M25 8h1v1h-1zM20 9h1v1h-1zM28 9h1v1h-1zM32 9h1v1h-1zM14 10h1v1h-1zM29 10h1v1h-1zM30 11h1v1h-1zM12 12h1v1h-1zM11 13h1v1h-1zM34 13h1v1h-1zM33 14h1v1h-1zM10 15h1v1h-1zM31 15h2v1h-2zM8 16h1v1h-1zM32 16h1v1h-1zM30 17h1v1h-1zM8 18h1v1h-1zM30 18h2v1h-2zM38 18h1v1h-1zM30 19h2v1h-2zM10 20h2v1h-2zM30 20h2v1h-2zM34 20h1v1h-1zM10 21h2v1h-2zM30 21h2v1h-2zM38 21h1v1h-1zM5 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM31 22h1v1h-1zM36 22h1v1h-1zM4 23h1v1h-1zM11 23h1v1h-1zM31 23h2v1h-2zM10 24h3v1h-3zM37 24h1v1h-1zM11 25h2v1h-2zM10 27h1v1h-1zM32 28h1v1h-1zM33 29h1v1h-1zM9 30h1v1h-1zM33 30h1v1h-1zM9 31h1v1h-1zM33 31h1v1h-1zM14 33h1v1h-1zM17 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM11 34h3v1h-3zM29 34h3v1h-3z"/><path fill="#8f17ea" d="M22 14h3v1h-3zM22 15h2v1h-2zM25 15h2v1h-2zM22 16h1v1h-1zM24 16h4v1h-4zM21 17h8v1h-8zM19 18h10v1h-10zM17 19h12v1h-12zM15 20h14v1h-14zM14 21h15v1h-15zM15 22h4v1h-4zM20 22h3v1h-3zM24 22h4v1h-4zM15 23h4v1h-4zM20 23h3v1h-3zM24 23h4v1h-4zM29 23h1v1h-1zM14 24h1v1h-1zM28 24h2v1h-2zM14 25h1v1h-1zM19 25h5v1h-5zM27 25h4v1h-4zM14 26h15v1h-15zM13 27h16v1h-16zM14 28h13v1h-13zM15 29h1v1h-1zM17 29h9v1h-9z"/><path fill="#a22af8" d="M14 15h1v1h-1zM24 15h1v1h-1zM28 15h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM12 17h1v1h-1zM18 18h1v1h-1zM16 19h1v1h-1zM14 20h1v1h-1zM10 25h1v1h-1zM29 26h1v1h-1zM8 28h1v1h-1zM13 28h1v1h-1zM27 28h2v1h-2zM14 29h1v1h-1zM16 29h1v1h-1zM26 29h3v1h-3zM14 30h16v1h-16zM14 31h1v1h-1zM17 31h9v1h-9zM27 31h3v1h-3zM18 32h7v1h-7zM29 32h2v1h-2zM19 33h5v1h-5zM20 34h3v1h-3zM20 35h3v1h-3z"/><path fill="#86f7bd" d="M36 19h1v1h-1zM35 20h1v1h-1zM37 20h1v1h-1zM36 21h1v1h-1zM7 23h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM7 25h1v1h-1z"/></symbol><symbol id="cara-normal" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M16 21h1v1h-1zM17 21h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1z"/><path fill="#86f7bd" d="M25 21h1v1h-1zM26 21h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1z"/><path fill="#ec72e0" d="M19 25h1v1h-1zM23 25h1v1h-1zM21 27h1v1h-1z"/><path fill="#ff83d3" d="M19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1z"/></symbol><symbol id="cara-baja" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M16 23h1v1h-1zM17 23h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1z"/><path fill="#86f7bd" d="M25 23h1v1h-1zM26 23h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1z"/><path fill="#3a0238" d="M20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1z"/></symbol><symbol id="cara-mira" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1z"/><path fill="#86f7bd" d="M24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1z"/><path fill="#3a0238" d="M20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1z"/></symbol><symbol id="cara-lista" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#86f7bd" d="M16 21h1v1h-1zM17 21h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1z"/><path fill="#86f7bd" d="M25 21h1v1h-1zM26 21h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1z"/><path fill="#ff83d3" d="M19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1z"/><path fill="#ec72e0" d="M20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1z"/></symbol><symbol id="cara-error" viewBox="3 5 37 33" shape-rendering="crispEdges"><path fill="#ff8a96" d="M15 21h1v1h-1zM18 21h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1z"/><path fill="#ff8a96" d="M24 21h1v1h-1zM27 21h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1z"/><path fill="#3a0238" d="M20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1z"/></symbol><symbol id="i-baja" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h-4zM6 2h4v1h-4zM6 3h4v1h-4zM6 4h4v1h-4zM6 5h4v1h-4zM2 6h12v1h-12zM3 7h10v1h-10zM4 8h8v1h-8zM5 9h6v1h-6zM6 10h4v1h-4zM7 11h2v1h-2zM1 13h14v1h-14zM1 14h14v1h-14z"/></symbol><symbol id="i-sube" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M7 2h2v1h-2zM6 3h4v1h-4zM5 4h6v1h-6zM4 5h8v1h-8zM3 6h10v1h-10zM2 7h12v1h-12zM6 8h4v1h-4zM6 9h4v1h-4zM6 10h4v1h-4zM6 11h4v1h-4zM6 12h4v1h-4z"/></symbol><symbol id="i-enlace" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h9v1h-9zM2 2h1v1h-1zM10 2h1v1h-1zM2 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM5 4h9v1h-9zM2 5h1v1h-1zM5 5h9v1h-9zM2 6h1v1h-1zM5 6h9v1h-9zM2 7h1v1h-1zM5 7h9v1h-9zM2 8h1v1h-1zM5 8h9v1h-9zM2 9h1v1h-1zM5 9h9v1h-9zM2 10h12v1h-12zM5 11h9v1h-9zM5 12h9v1h-9zM5 13h9v1h-9z"/></symbol><symbol id="i-abre" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c9a6ff" d="M1 1h14v1h-14zM1 2h1v1h-1zM4 2h7v1h-7zM14 2h1v1h-1zM1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z"/><path fill="#25083a" d="M2 2h2v1h-2zM12 2h1v1h-1z"/><path fill="#ff83d3" d="M11 2h1v1h-1z"/><path fill="#86f7bd" d="M13 2h1v1h-1z"/><path fill="#6a1fd0" d="M2 4h12v1h-12zM2 5h2v1h-2zM5 5h9v1h-9zM2 6h2v1h-2zM6 6h8v1h-8zM2 7h2v1h-2zM7 7h7v1h-7zM2 8h2v1h-2zM8 8h6v1h-6zM2 9h2v1h-2zM9 9h5v1h-5zM2 10h2v1h-2zM8 10h6v1h-6zM2 11h2v1h-2zM6 11h1v1h-1zM9 11h5v1h-5zM2 12h6v1h-6zM9 12h5v1h-5zM2 13h12v1h-12z"/><path fill="#fbf6ff" d="M4 5h1v1h-1zM4 6h2v1h-2zM4 7h3v1h-3zM4 8h4v1h-4zM4 9h5v1h-5zM4 10h4v1h-4zM4 11h2v1h-2zM7 11h2v1h-2zM8 12h1v1h-1z"/></symbol><symbol id="i-juega" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c9a6ff" d="M3 2h4v1h-4zM9 2h4v1h-4zM2 3h12v1h-12zM1 4h2v1h-2zM5 4h7v1h-7zM14 4h1v1h-1zM1 5h2v1h-2zM5 5h6v1h-6zM14 5h1v1h-1zM1 6h1v1h-1zM6 6h3v1h-3zM11 6h4v1h-4zM1 7h1v1h-1zM6 7h3v1h-3zM11 7h4v1h-4zM1 8h2v1h-2zM5 8h10v1h-10zM1 9h2v1h-2zM5 9h10v1h-10zM1 10h14v1h-14zM1 11h4v1h-4zM11 11h4v1h-4zM1 12h3v1h-3zM12 12h3v1h-3zM1 13h3v1h-3zM12 13h3v1h-3z"/><path fill="#25083a" d="M3 4h2v1h-2zM3 5h2v1h-2zM11 5h1v1h-1zM2 6h4v1h-4zM2 7h4v1h-4zM3 8h2v1h-2zM3 9h2v1h-2z"/><path fill="#86f7bd" d="M12 4h2v1h-2zM12 5h2v1h-2z"/><path fill="#ff83d3" d="M9 6h2v1h-2zM9 7h2v1h-2z"/><path fill="#6a1fd0" d="M5 11h6v1h-6zM4 12h1v1h-1zM11 12h1v1h-1z"/></symbol><symbol id="i-escudo" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd166" d="M7 1h2v1h-2zM6 2h4v1h-4zM5 3h6v1h-6zM5 4h2v1h-2zM9 4h2v1h-2zM4 5h3v1h-3zM9 5h3v1h-3zM4 6h3v1h-3zM9 6h3v1h-3zM3 7h4v1h-4zM9 7h4v1h-4zM3 8h4v1h-4zM9 8h4v1h-4zM2 9h5v1h-5zM9 9h5v1h-5zM2 10h12v1h-12zM1 11h6v1h-6zM9 11h6v1h-6zM1 12h6v1h-6zM9 12h6v1h-6zM1 13h14v1h-14z"/><path fill="#25083a" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM7 9h2v1h-2zM7 11h2v1h-2zM7 12h2v1h-2z"/></symbol></defs></svg>
 <a class="salta" href="#descarga">Ir a la descarga</a>
-<header class="cabecera"><div class="marca"><svg aria-hidden="true"><use href="#pulpo"/><use href="#cara-normal"/></svg>LOLBITS</div><a href="#yala">Ya la tengo</a></header>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<div class="isla" id="isla"><div class="isla-dentro">
+ <svg class="cabeza" aria-hidden="true"><use href="#pulpo"/><use class="cara" href="#cara-normal"/></svg>
+ <p id="isla-texto" role="status">LOLBITS</p>
+ <a class="isla-baja" href="#descarga">Descargar</a>
+</div></div>
+
 <main>
-<section class="portada"><div class="rejilla">
- <h1><span>Eliges campeón.</span><span>LOLBITS te equipa.</span></h1>
+<section class="portada" id="inicio">
+ <canvas id="arte" aria-hidden="true"></canvas>
+ <a class="yatengo" href="#yala">Ya la tengo</a>
+ <h1><span>Eliges campeón.</span> <span>LOLBITS te equipa.</span></h1>
  <div class="descarga" id="descarga" tabindex="-1">
-  <p class="frase" id="frase">Runas y objetos puestos solos en League of Legends.</p>
+  <p class="frase" id="frase">Runas y objetos puestos solos en League of Legends. Pruébalo: elige uno.</p>
   <button id="copiar" class="boton" type="button" hidden><svg aria-hidden="true"><use href="#i-enlace"/></svg><span>Copiar enlace</span></button>
   <input id="url" readonly hidden aria-label="Enlace de descarga">
   <button id="download" class="boton principal" type="button" disabled><svg aria-hidden="true"><use href="#i-baja"/></svg><span id="rotulo">Comprobando versión…</span></button>
-  <div class="ficha"><span>Windows 10 y 11</span><span id="version">Versión…</span><span id="size"></span></div>
   <div class="panel">
    <div class="linea" id="avance" hidden><span id="porcentaje" aria-hidden="true">0 %</span><span id="megas" aria-hidden="true"></span></div>
    <progress id="progress" max="100" value="0" hidden aria-label="Progreso de descarga"></progress>
@@ -136,67 +243,94 @@ code{font:15px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;displa
    <a id="save" class="enlace" hidden>Guardar instalador</a>
    <button id="igualmente" class="enlace" type="button" hidden>Descargar aquí igualmente</button>
   </div>
+  <div class="ficha"><span>Windows 10 y 11</span><span id="version">Versión…</span><span id="size"></span></div>
   <noscript><p>Activa JavaScript: la web lo usa para verificar el instalador antes de guardarlo.</p></noscript>
  </div>
- <div class="escena-app">
-  <div class="pulpo" aria-hidden="true"><svg viewBox="0 0 37 33"><use href="#pulpo" width="37" height="33"/><use class="cara c-normal" href="#cara-normal" width="37" height="33"/><use class="cara c-baja" href="#cara-baja" width="37" height="33"/><use class="cara c-mira" href="#cara-mira" width="37" height="33"/><use class="cara c-lista" href="#cara-lista" width="37" height="33"/><use class="cara c-error" href="#cara-error" width="37" height="33"/></svg></div>
-  <picture><source media="(max-width:600px)" srcset="web/inicio-movil.webp" width="900" height="1140"><img class="marco" src="web/inicio.webp" width="2040" height="1275" alt="Pantalla de inicio de LOLBITS con Teemo: selección en directo, objetos en orden y runas ya activas." fetchpriority="high"></picture>
+ <div class="seleccion">
+  <div class="elegir" id="elegir" role="radiogroup" aria-label="Elige un campeón y mira cómo te equipa"></div>
+  <div class="equipo" id="equipo" data-listo="no">
+   <div class="pulpo" id="pulpito" aria-hidden="true"><svg><use href="#pulpo"/><use class="cara" href="#cara-normal"/></svg></div>
+   <div class="quien"><b id="quien-n">Teemo</b><span id="quien-b">Top</span></div>
+   <div class="grupo runas"><h2>Runas</h2><ul id="runas"></ul></div>
+   <div class="grupo objetos"><h2>Objetos, en orden</h2><ol id="objetos"></ol></div>
+  </div>
  </div>
-</div></section>
+</section>
 
-<section class="escena lila equipar" style="--previo:var(--noche)"><div class="dentro">
- <div class="texto"><h2>Runas y objetos, puestos.</h2></div>
- <div class="pila"><img class="marco" src="web/runas.webp" width="1200" height="467" loading="lazy" alt="Página de runas de Teemo con Ataque intensificado y sus hechizos."><img class="marco corto" src="web/equipada.webp" width="1200" height="176" loading="lazy" alt="Aviso de LOLBITS: runas activas, objetos en tienda, build equipada."></div>
-</div></section>
+<section class="programa" aria-label="LOLBITS por dentro">
+ <div class="inclina" id="programa"><picture><source media="(max-width:600px)" srcset="web/inicio-movil.webp" width="900" height="1140"><img src="web/inicio.webp" width="2040" height="1275" loading="lazy" alt="Pantalla de inicio de LOLBITS con Teemo: selección en directo, objetos en orden y runas ya activas."></picture></div>
+</section>
 
-<section class="escena noche rival" style="--previo:var(--lila)"><div class="dentro">
- <div class="cruce"><img class="marco veto" src="web/veto.webp" width="1200" height="230" loading="lazy" alt="Veto sugerido para jugar Teemo en top, con el motivo de cada uno."><img class="marco rivales" src="web/rivales.webp" width="1200" height="124" loading="lazy" alt="Retratos de tu equipo y de los cinco rivales visibles."></div>
- <div class="texto"><h2>A quién vetar.<br>Contra quién juegas.</h2><p class="pie">LOLBITS sugiere. El veto lo haces tú.</p></div>
-</div></section>
+<section class="rival">
+ <div class="cuenta"><h2>¿Contra quién juegas?</h2><p>Tres campeones que le van bien a ese cruce, cada uno con su runa. Tú decides.</p>
+  <div class="lineas" id="lineas" role="group" aria-label="Línea"></div>
+  <div class="caras" id="rivales" role="group" aria-label="Rival"></div></div>
+ <div class="duelo" aria-live="polite">
+  <div class="enemigo"><i class="cr" id="enemigo"></i><b id="enemigo-n"></b></div>
+  <ol id="opciones"></ol>
+ </div>
+</section>
 
-<section class="escena lila duos" style="--previo:var(--noche)"><div class="dentro">
- <div class="texto"><h2>Con quién jugar. De quién huir.</h2><p class="pie">Los 173 campeones, con parche y fuentes.</p></div>
- <img class="marco" src="web/duos.webp" width="1200" height="1159" loading="lazy" alt="Ficha de Leona: mejores compañeros, rivales difíciles y rivales favorables, con el motivo al pulsar una cara.">
-</div></section>
+<section class="escena lila partida">
+ <div class="cuenta"><h2>¿Te están matando?</h2><p>En partida ves la siguiente compra y poco más. Si vas mal, te enseña dos objetos para aguantar. El que compres pasa a tu ruta.</p>
+  <button type="button" class="boton muere" id="morir"><span>Morir otra vez</span></button></div>
+ <div class="mini" id="mini">
+  <div class="mini-ya"><i class="ic" id="ya"></i><div><small>Compra ahora</small><b id="ya-n"></b><span id="ya-o"></span></div><em><small>Sube</small>R</em></div>
+  <ol id="ruta"></ol>
+  <div class="mini-mal" id="mal" aria-live="polite"><div id="aguante"></div><p><b id="muertes"></b><span id="consejo"></span></p></div>
+ </div>
+</section>
 
-<section class="escena violeta compra" style="--previo:var(--lila)"><div class="dentro">
- <div class="texto"><h2>Compra el 1. Luego el 2.</h2></div>
- <img class="marco" src="web/compra.webp" width="1200" height="1032" loading="lazy" alt="Orden de compra numerado del 1 al 6 con el precio de cada objeto.">
-</div></section>
+<section class="nota">
+ <h2>Cada partida, su nota</h2>
+ <div class="marcador"><div class="corre" id="corre" aria-hidden="true"><svg><use href="#pulpo"/><use class="cara" href="#cara-normal"/></svg></div><div class="barras" id="barras" aria-hidden="true"></div></div>
+ <div class="mandos">
+  <output id="nota" for="m-k m-d m-c">7,4</output>
+  <label>Bajas <b id="v-k"></b><input type="range" id="m-k" min="0" max="18" value="9"></label>
+  <label>Muertes <b id="v-d"></b><input type="range" id="m-d" min="0" max="14" value="4"></label>
+  <label>Súbditos por minuto <b id="v-c"></b><input type="range" id="m-c" min="2" max="10" step=".1" value="6.6"></label>
+ </div>
+ <p class="letra">Mueve los mandos. Es una versión sencilla: la app puntúa ocho cosas y te dice en cuál mejorar.</p>
+</section>
 
-<section class="escena noche nota" style="--previo:var(--violeta)"><div class="dentro">
- <h2>Cada partida, su nota.</h2>
- <ol class="escala" role="img" aria-label="Escala de notas de 0 a 10, de rojo a verde"><li style="--c:#ef4444"><svg><use href="#pulpo"/><use href="#cara-error"/></svg><b>0</b></li><li style="--c:#ef4444"><b>1</b></li><li style="--c:#ef4444"><b>2</b></li><li style="--c:#f97316"><b>3</b></li><li style="--c:#f97316"><b>4</b></li><li style="--c:#eab308"><svg><use href="#pulpo"/><use href="#cara-mira"/></svg><b>5</b></li><li style="--c:#eab308"><b>6</b></li><li style="--c:#22c55e"><b>7</b></li><li style="--c:#22c55e"><b>8</b></li><li style="--c:#22c55e"><b>9</b></li><li style="--c:#22c55e"><svg><use href="#pulpo"/><use href="#cara-lista"/></svg><b>10</b></li></ol>
- <picture style="display:contents"><source media="(max-width:600px)" srcset="web/nota-movil.webp" width="770" height="1728"><img class="marco" src="web/nota.webp" width="1720" height="1157" loading="lazy" alt="Informe de una partida de ejemplo con nota 7,4 y ocho apartados puntuados por colores."></picture>
- <p class="pie" style="margin-top:0">Partida de ejemplo.</p>
-</div></section>
+<section class="escena violeta maestria">
+ <div class="cuenta"><h2>Del Aprendiz a la Leyenda</h2><p>Tu maestría sube con cada partida, y más rápido si juegas bien. Cada nivel cuesta más que el anterior.</p>
+  <label class="nivel"><span>Nivel <b id="v-n">1</b></span><input type="range" id="m-n" min="1" max="100" value="34"></label>
+  <div class="medallas" id="medallas" role="group" aria-label="Insignias: pulsa para subirlas de nivel"></div></div>
+ <div class="rango" id="rango"><img id="rango-i" width="240" height="240" alt=""><b id="rango-n" aria-live="polite"></b></div>
+</section>
 
-<section class="escena menta jungla" style="--previo:var(--noche)"><div class="dentro">
- <img class="marco" src="web/jungla.webp" width="880" height="880" loading="lazy" alt="Mapa esquemático con una ruta de jungla de seis campamentos numerados.">
- <div class="texto"><h2>Aprende la jungla, campamento a campamento.</h2></div>
-</div></section>
+<section class="todos">
+ <div class="cuenta"><h2><span id="total-c">173</span> campeones, <span id="total-b">911</span> builds</h2>
+  <label class="busca">Busca el tuyo<input id="buscar" list="nombres" placeholder="Ahri, Darius, Jinx…" autocomplete="off"><datalist id="nombres"></datalist></label></div>
+ <div class="cintas" id="cintas" aria-hidden="true"></div>
+ <div class="carta" id="carta" aria-live="polite"></div>
+</section>
 
-<section class="escena noche instalar" style="--previo:var(--menta)"><div class="dentro">
- <h2>Tres pasos y a jugar.</h2>
+<section class="escena menta jungla">
+ <div class="mapa"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#12382c" d="M0 0h100v100H0z"/><path d="M8 6C22 26 34 34 50 50s28 24 42 44" fill="none" stroke="#2f7f96" stroke-width="9" stroke-linecap="round"/><path d="M10 88V14q0-5 5-5h73M12 90h74q5 0 5-5V12M13 87 87 13" fill="none" stroke="#6f8f5f" stroke-width="3.500"/><circle cx="9" cy="91" r="8" fill="#4f9cf0"/><circle cx="91" cy="9" r="8" fill="#ef5f76"/><polyline id="camino" fill="none" stroke="#e5d4ff" stroke-width="1.400" stroke-dasharray="2.500 1.800"/></svg>
+  <ol id="campos"></ol><div class="corre" id="junglero" aria-hidden="true"><svg><use href="#pulpo"/><use class="cara" href="#cara-normal"/></svg></div></div>
+ <div class="cuenta"><h2>¿Nunca has jugado jungla?</h2><p>La ruta, campamento a campamento, y cuándo vuelve cada uno. También dónde poner guardianes según tu posición.</p>
+  <button type="button" class="boton oscuro" id="limpiar"><span>Limpiar la jungla</span></button></div>
+</section>
+
+<section class="instalar">
+ <h2>Tres pasos y a jugar</h2>
  <ol class="pasos">
-  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-baja"/></svg><b>Descarga</b><span>El archivo se verifica aquí mismo.</span></li>
-  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-abre"/></svg><b>Ábrelo</b><span>Se instala solo.</span></li>
-  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-juega"/></svg><b>Entra en LoL</b><span>Elige campeón y listo.</span></li>
+  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-baja"/></svg><div><b>Descarga</b><span>El archivo se verifica aquí mismo.</span></div></li>
+  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-abre"/></svg><div><b>Ábrelo</b><span>Se instala solo.</span></div></li>
+  <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-juega"/></svg><div><b>Entra en LoL</b><span>Elige campeón y listo.</span></div></li>
  </ol>
- <div class="aviso"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-escudo"/></svg><div>
-  <strong>Windows puede avisarte al abrirlo</strong>
-  <p>LOLBITS todavía no lleva firma de editor, y SmartScreen avisa de programas que no conoce. Ábrelo solo si lo has bajado de esta web, que ya comprueba su SHA-256. Si no coincide, bórralo.</p>
-  <details><summary>Comprobar el SHA-256 tú mismo</summary><p>Este es el del archivo publicado:</p><code id="sha">Aún sin comprobar</code><p>Y así ves el del tuyo, en PowerShell:</p><code id="orden">Get-FileHash .\LOLBITS-Cliente.exe</code></details>
- </div></div>
+ <div class="dudas">
+  <details open><summary>Windows me avisa al abrirlo</summary><p>LOLBITS todavía no lleva firma de editor, y SmartScreen avisa de programas que no conoce. Ábrelo solo si lo has bajado de esta web: pulsa <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></details>
+  <details id="yala"><summary>Ya la tengo. ¿Cómo se actualiza?</summary><p>Sola, cuando no estás jugando. Para forzarlo: Ajustes, Comprobar actualización.</p><p><strong>¿Tienes la 7.0.47 o una anterior?</strong> Esa no puede actualizarse sola. Cierra LOLBITS: clic derecho en su icono, junto al reloj, y Salir de LOLBITS. <a href="#descarga">Descarga esta</a> y ábrela. Solo hace falta una vez y conservas tu perfil.</p></details>
+  <details><summary>¿Juega por mí?</summary><p>No. Deja listas tus runas y tu lista de objetos. El veto, el campeón, las compras y la partida son cosa tuya.</p></details>
+  <details><summary>Comprobar que la descarga es la original</summary><p>La web ya lo hace antes de guardarla. Este es el SHA-256 del archivo publicado:</p><code id="sha">Aún sin comprobar</code><p>Y así ves el del tuyo, en PowerShell:</p><code id="orden">Get-FileHash .\LOLBITS-Cliente.exe</code></details>
+ </div>
  <a class="boton" href="#descarga"><svg aria-hidden="true"><use href="#i-sube"/></svg><span>Ir a la descarga</span></a>
-</div></section>
-
-<section class="escena lila yala" id="yala" style="--previo:var(--noche)"><div class="dentro">
- <svg class="mini" aria-hidden="true"><use href="#pulpo"/><use href="#cara-lista"/></svg>
- <div><h2>¿Ya la tienes? Se actualiza sola.</h2><p class="pie">Lo hace cuando no estás jugando. Para forzarlo: Ajustes, Comprobar actualización.</p><p class="pie"><strong>¿Tienes la 7.0.47 o una anterior?</strong> Esa no puede actualizarse sola. Cierra LOLBITS: clic derecho en su icono, junto al reloj, y Salir de LOLBITS. <a href="#descarga" style="color:inherit;font-weight:700">Descarga esta</a> y ábrela. Solo hace falta una vez y conservas tu perfil.</p></div>
-</div></section>
+</section>
 </main>
-<footer class="final"><div class="dentro"><p>LOLBITS es un proyecto independiente. Riot Games no lo respalda ni lo patrocina. League of Legends y su arte, visible en las capturas, pertenecen a Riot Games.</p><a href="privacy.html">Privacidad</a></div></footer>
+<footer><p>LOLBITS es un proyecto independiente. Riot Games no lo respalda ni lo patrocina. League of Legends y su arte, visible en esta página, pertenecen a Riot Games.</p><a href="privacy.html">Privacidad</a></footer>
 <script>
 'use strict';
 const KEY={"kty":"RSA","n":"w3S5UNeJOnfx9kwwxivQWiUreW3BojdSnyEEDU54kp2TSYrDG3i9nV9eFMX8FDZkIWw9o0K5A9Y_0QpjrcSItBKE8mrAka9hlW5q94LbSljGUNYtgsV64-U_I9t-Fd2GY-Xk92Nxsnk1MlG0os4CnvPJDK9AIrilVy8FtvYL6j-K4SErK36mVfnkAtXiCQkDgdAJLDegh4BH0M19IdORgT6LeCNVtnQ-NjvozNOTq6_rJPgrpOItbJBWt08LAQ6RUZUa5YKsI3puo0a1IQ5YeSKZ7EXZeU5OEcTMvfc-fsZ0WDvDJYmZSTV7SxiRg2SBtc0CJOb8tnIZniJwWNYo9Q","e":"AQAB","alg":"RS256","ext":true,"key_ops":["verify"]};
@@ -265,7 +399,7 @@ async function download(){
  }
  finally{loading=false;if(teniaFoco)$('download').focus()}
 }
-$('download').addEventListener('click',download);window.addEventListener('pagehide',()=>{if(blobURL)URL.revokeObjectURL(blobURL)});check();
+$('download').addEventListener('click',download);window.addEventListener('pagehide',()=>{if(blobURL)URL.revokeObjectURL(blobURL)});check().then(()=>{if(!manifest)setTimeout(()=>{if(!manifest&&!loading)check()},2500)});
 
 // En el móvil no se puede instalar: la acción principal pasa a ser copiar el enlace para abrirlo en el PC.
 const ua=navigator.userAgent,movil=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
@@ -279,5 +413,244 @@ $('copiar').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(enlace);rotulo.textContent='Enlace copiado';$('status').textContent='Enlace copiado. Pégalo en el navegador de tu PC.';setTimeout(()=>rotulo.textContent='Copiar enlace',2500)}
  catch{rotulo.textContent='Copiar enlace';$('url').value=enlace;$('url').hidden=false;$('url').focus();$('url').select();$('status').textContent='Mantén pulsado el enlace para copiarlo.'}
 });
+
+
+</script>
+<script>
+const DATOS={"campeones":[{"id":17,"n":"Teemo","rol":"Top","cara":136,"arte":"arte-17.webp","build":"Presión lateral","obj":[[0,"Puñal de Statikk"],[1,"Botas de rapidez"],[2,"Tormento de Liandry"],[3,"Malignidad"],[4,"Bastón del Vacío"],[5,"Sombrero mortal de Rabadon"]],"runas":[[6,"Ataque intensificado"],[7,"Triunfo"],[8,"Leyenda: Presteza"],[9,"Último esfuerzo"],[10,"Revestimiento de huesos"],[11,"Sobrecrecimiento"]],"ramas":["Precisión","Valor"],"hechizos":[[12,"Destello"],[13,"Prender"]],"orden":"EQW"},{"id":103,"n":"Ahri","rol":"Mid","cara":1,"arte":"arte-103.webp","build":"La más jugada","obj":[[3,"Malignidad"],[14,"Botas de hechicero"],[15,"Llamasombría"],[16,"Reloj de arena de Zhonya"],[5,"Sombrero mortal de Rabadon"],[4,"Bastón del Vacío"]],"runas":[[17,"Electrocutar"],[18,"Sabor a sangre"],[19,"Recuerdo macabro"],[20,"Cazador definitivo"],[21,"Banda de maná"],[22,"Trascendencia"]],"ramas":["Dominación","Brujería"],"hechizos":[[12,"Destello"],[13,"Prender"]],"orden":"QWE"},{"id":64,"n":"Lee Sin","rol":"Jungla","cara":70,"arte":"arte-64.webp","build":"La más jugada","obj":[[23,"Eclipse"],[24,"Botas blindadas"],[25,"Cuchilla negra"],[26,"Baile de la muerte"],[27,"Ángel de la guarda"],[28,"Fauces de Malmortius"]],"runas":[[29,"Conquistador"],[7,"Triunfo"],[8,"Leyenda: Presteza"],[30,"Golpe de gracia"],[31,"Calzado mágico"],[32,"Perspicacia cósmica"]],"ramas":["Precisión","Inspiración"],"hechizos":[[12,"Destello"],[33,"Aplastar"]],"orden":"QWE"},{"id":222,"n":"Jinx","rol":"ADC","cara":54,"arte":"arte-222.webp","build":"La más jugada","obj":[[34,"Óptica hextech C44"],[35,"Grebas de berserker"],[36,"Huracán de Runaan"],[37,"Filo infinito"],[38,"Recuerdos de lord Dominik"],[27,"Ángel de la guarda"]],"runas":[[39,"Compás letal"],[40,"Claridad mental"],[41,"Leyenda: Linaje"],[42,"Derribado"],[43,"Reembolso"],[44,"Tónico triple"]],"ramas":["Precisión","Inspiración"],"hechizos":[[12,"Destello"],[45,"Barrera"]],"orden":"QWE"},{"id":412,"n":"Thresh","rol":"Support","cara":137,"arte":"arte-412.webp","build":"La más jugada","obj":[[46,"Medallón de los Solari de Hierro"],[1,"Botas de rapidez"],[47,"Promesa de caballero"],[48,"Convergencia de Zeke"],[49,"Malla de espinas"]],"runas":[[50,"Reverberacción"],[51,"Fuente de vida"],[10,"Revestimiento de huesos"],[52,"Inquebrantable"],[53,"Entrega de galletas"],[32,"Perspicacia cósmica"]],"ramas":["Valor","Inspiración"],"hechizos":[[12,"Destello"],[13,"Prender"]],"orden":"QEW"},{"id":122,"n":"Darius","rol":"Top","cara":25,"arte":"arte-122.webp","build":"Persecución","obj":[[54,"Filo fantasmal de Youmuu"],[24,"Botas blindadas"],[55,"Coraza del muerto"],[26,"Baile de la muerte"],[56,"Calibrador de Sterak"],[57,"Fuerza de la naturaleza"]],"runas":[[29,"Conquistador"],[7,"Triunfo"],[8,"Leyenda: Presteza"],[9,"Último esfuerzo"],[58,"Arcanólogo axiomático"],[59,"Celeridad"]],"ramas":["Precisión","Brujería"],"hechizos":[[12,"Destello"],[60,"Fantasmal"]],"orden":"QEW"},{"id":157,"n":"Yasuo","rol":"Mid","cara":160,"arte":"arte-157.webp","build":"Vendaval","obj":[[61,"Arcoescudo inmortal"],[35,"Grebas de berserker"],[37,"Filo infinito"],[26,"Baile de la muerte"],[62,"Sanguinaria"],[27,"Ángel de la guarda"]],"runas":[[39,"Compás letal"],[63,"Absorber vida"],[8,"Leyenda: Presteza"],[9,"Último esfuerzo"],[64,"Fuerzas renovadas"],[11,"Sobrecrecimiento"]],"ramas":["Precisión","Valor"],"hechizos":[[12,"Destello"],[13,"Prender"]],"orden":"QEW"},{"id":99,"n":"Lux","rol":"Support","cara":77,"arte":"arte-99.webp","build":"La más jugada","obj":[[65,"Eco de Luden"],[14,"Botas de hechicero"],[66,"Sobrecarga tormentosa"],[15,"Llamasombría"],[5,"Sombrero mortal de Rabadon"]],"runas":[[67,"Cometa arcano"],[21,"Banda de maná"],[22,"Trascendencia"],[68,"Piroláser"],[69,"Golpe bajo"],[20,"Cazador definitivo"]],"ramas":["Brujería","Dominación"],"hechizos":[[12,"Destello"],[70,"Curar"]],"orden":"EQW"}],"rivales":[{"rol":"Top","id":122,"n":"Darius","cara":25,"op":[{"n":"Dr. Mundo","cara":27,"por":"Buen cruce contra Darius","runa":[71,"Garras del inmortal"]},{"n":"Zaahen","cara":165,"por":"Buen cruce contra Darius","runa":[29,"Conquistador"]},{"n":"Teemo","cara":136,"por":"Buen cruce contra Darius","runa":[6,"Ataque intensificado"]}]},{"rol":"Top","id":86,"n":"Garen","cara":38,"op":[{"n":"Kayle","cara":62,"por":"Buen cruce contra Garen","runa":[6,"Ataque intensificado"]},{"n":"Rumble","cara":112,"por":"Buen cruce contra Garen","runa":[72,"Toque de muerte ígnea"]},{"n":"Camille","cara":21,"por":"Buen cruce contra Garen","runa":[71,"Garras del inmortal"]}]},{"rol":"Top","id":24,"n":"Jax","cara":51,"op":[{"n":"Cho'Gath","cara":23,"por":"Buen cruce contra Jax","runa":[73,"Lluvia de cuchillas"]},{"n":"Kennen","cara":64,"por":"Buen cruce contra Jax","runa":[17,"Electrocutar"]},{"n":"Garen","cara":38,"por":"Buen cruce contra Jax","runa":[74,"Tensión del saqueador de tormentas"]}]},{"rol":"Top","id":82,"n":"Mordekaiser","cara":85,"op":[{"n":"Anivia","cara":7,"por":"Buen cruce contra Mordekaiser","runa":[72,"Toque de muerte ígnea"]},{"n":"Yone","cara":161,"por":"Buen cruce contra Mordekaiser","runa":[39,"Compás letal"]},{"n":"Zed","cara":167,"por":"Buen cruce contra Mordekaiser","runa":[75,"Primer golpe"]}]},{"rol":"Mid","id":157,"n":"Yasuo","cara":160,"op":[{"n":"Vladimir","cara":153,"por":"Buen cruce contra Yasuo","runa":[74,"Tensión del saqueador de tormentas"]},{"n":"Viktor","cara":152,"por":"Buen cruce contra Yasuo","runa":[72,"Toque de muerte ígnea"]},{"n":"Azir","cara":13,"por":"Buen cruce contra Yasuo","runa":[6,"Ataque intensificado"]}]},{"rol":"Mid","id":238,"n":"Zed","cara":167,"op":[{"n":"Sylas","cara":130,"por":"Buen cruce contra Zed","runa":[29,"Conquistador"]},{"n":"Gwen","cara":42,"por":"Buen cruce contra Zed","runa":[75,"Primer golpe"]},{"n":"Annie","cara":8,"por":"Buen cruce contra Zed","runa":[17,"Electrocutar"]}]},{"rol":"Mid","id":103,"n":"Ahri","cara":1,"op":[{"n":"Veigar","cara":147,"por":"Buen cruce contra Ahri","runa":[75,"Primer golpe"]},{"n":"Mel","cara":82,"por":"Buen cruce contra Ahri","runa":[67,"Cometa arcano"]},{"n":"Annie","cara":8,"por":"Buen cruce contra Ahri","runa":[17,"Electrocutar"]}]},{"rol":"Mid","id":7,"n":"LeBlanc","cara":69,"op":[{"n":"Malzahar","cara":80,"por":"Buen cruce contra LeBlanc","runa":[72,"Toque de muerte ígnea"]},{"n":"Aurelion Sol","cara":11,"por":"Buen cruce contra LeBlanc","runa":[72,"Toque de muerte ígnea"]},{"n":"Vex","cara":149,"por":"Buen cruce contra LeBlanc","runa":[17,"Electrocutar"]}]},{"rol":"ADC","id":222,"n":"Jinx","cara":54,"op":[{"n":"Lucian","cara":75,"por":"Buen cruce contra Jinx","runa":[6,"Ataque intensificado"]},{"n":"Taliyah","cara":133,"por":"Buen cruce contra Jinx","runa":[74,"Tensión del saqueador de tormentas"]},{"n":"Twitch","cara":142,"por":"Buen cruce contra Jinx","runa":[39,"Compás letal"]}]},{"rol":"ADC","id":81,"n":"Ezreal","cara":32,"op":[{"n":"Sivir","cara":124,"por":"Buen cruce contra Ezreal","runa":[39,"Compás letal"]},{"n":"Miss Fortune","cara":84,"por":"Buen cruce contra Ezreal","runa":[6,"Ataque intensificado"]},{"n":"Twitch","cara":142,"por":"Buen cruce contra Ezreal","runa":[39,"Compás letal"]}]},{"rol":"ADC","id":51,"n":"Caitlyn","cara":20,"op":[{"n":"Sivir","cara":124,"por":"Buen cruce contra Caitlyn","runa":[39,"Compás letal"]},{"n":"Miss Fortune","cara":84,"por":"Buen cruce contra Caitlyn","runa":[6,"Ataque intensificado"]},{"n":"Ashe","cara":10,"por":"Buen cruce contra Caitlyn","runa":[39,"Compás letal"]}]},{"rol":"ADC","id":67,"n":"Vayne","cara":146,"op":[{"n":"Corki","cara":24,"por":"Buen cruce contra Vayne","runa":[29,"Conquistador"]},{"n":"Varus","cara":145,"por":"Buen cruce contra Vayne","runa":[39,"Compás letal"]},{"n":"Xayah","cara":157,"por":"Buen cruce contra Vayne","runa":[39,"Compás letal"]}]}],"aguante":[[16,"Reloj de arena de Zhonya"],[76,"Cetro de cristal de Rylai"]],"compra":[77,"Brisa de éter",900],"caras":["Aatrox","Ahri","Akali","Akshan","Alistar","Ambessa","Amumu","Anivia","Annie","Aphelios","Ashe","Aurelion Sol","Aurora","Azir","Bardo","Bel'Veth","Blitzcrank","Brand","Braum","Briar","Caitlyn","Camille","Cassiopeia","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven","Ekko","Elise","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Gangplank","Garen","Gnar","Gragas","Graves","Gwen","Hecarim","Heimerdinger","Hwei","Illaoi","Irelia","Ivern","Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","K'Sante","Kai'Sa","Kalista","Karma","Karthus","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kled","Kog'Maw","LeBlanc","Lee Sin","Leona","Lillia","Lissandra","Locke","Lucian","Lulu","Lux","Maestro Yi","Malphite","Malzahar","Maokai","Mel","Milio","Miss Fortune","Mordekaiser","Morgana","Naafiri","Nami","Nasus","Nautilus","Neeko","Nidalee","Nilah","Nocturne","Nunu y Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Qiyana","Quinn","Rakan","Rammus","Rek'Sai","Rell","Renata Glasc","Renekton","Rengar","Riven","Rumble","Ryze","Samira","Sejuani","Senna","Seraphine","Sett","Shaco","Shen","Shyvana","Singed","Sion","Sivir","Skarner","Smolder","Sona","Soraka","Swain","Sylas","Syndra","Tahm Kench","Taliyah","Talon","Taric","Teemo","Thresh","Tristana","Trundle","Tryndamere","Twisted Fate","Twitch","Udyr","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor","Vladimir","Volibear","Warwick","Wukong","Xayah","Xerath","Xin Zhao","Yasuo","Yone","Yorick","Yunara","Yuumi","Zaahen","Zac","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"],"filas":[5,11],"total":[173,911],"fichas":[["Se cura mucho en peleas largas.",[[85,"Aatrox frena al rival y Mordekaiser aprovecha para hacer daño."],[79,"Malphite frena al rival y Aatrox aprovecha para hacer daño."],[27,"Aatrox frena al rival y Dr. Mundo aprovecha para hacer daño."]]],["Se mueve mucho y castiga a rivales sueltos.",[[143,"Udyr frena al rival y Ahri aprovecha para hacer daño."],[0,"Aatrox frena al rival y Ahri aprovecha para hacer daño."],[35,"Fizz frena al rival y Ahri aprovecha para hacer daño."]]],["Elimina a objetivos frágiles y entra y sal con facilidad.",[[85,"Akali y Mordekaiser se ayudan bien al atacar juntos al mismo rival."],[105,"Rammus frena al rival y Akali aprovecha para hacer daño."],[103,"Quinn frena al rival y Akali aprovecha para hacer daño."]]],["Mucho daño temprano y capacidad de revivir aliados.",[[59,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[105,"Rammus frena al rival y Akshan aprovecha para hacer daño."],[172,"Zyra frena al rival y Akshan aprovecha para hacer daño."]]],["Inicia peleas y aguanta muchísimo con la R.",[[152,"Alistar atrapa al rival y Viktor lo castiga desde lejos."],[126,"Alistar sujeta al rival y Smolder tiene tiempo para hacer daño."],[68,"Alistar sujeta al rival y Kog'Maw tiene tiempo para hacer daño."]]],["Se mueve sin parar y gana intercambios largos.",[[33,"Fiddlesticks frena al rival y Ambessa aprovecha para hacer daño."],[25,"Darius frena al rival y Ambessa aprovecha para hacer daño."],[85,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."]]],["Una de las mejores entradas para peleas en grupo.",[[42,"Amumu frena al rival y Gwen aprovecha para hacer daño."],[59,"Amumu sujeta al rival y Karthus tiene tiempo para hacer daño."],[84,"Amumu atrapa al rival y Miss Fortune lo castiga desde lejos."]]],["Controla zonas y pasillos mejor que casi nadie.",[[121,"Anivia frena al rival y Shyvana aprovecha para hacer daño."],[50,"Anivia frena al rival y Jarvan IV aprovecha para hacer daño."],[63,"Anivia frena al rival y Kayn aprovecha para hacer daño."]]],["Aturde y hace mucho daño de golpe.",[[105,"Rammus frena al rival y Annie aprovecha para hacer daño."],[19,"Briar frena al rival y Annie aprovecha para hacer daño."],[87,"Annie frena al rival y Naafiri aprovecha para hacer daño."]]],["Muchísimo daño en peleas de equipo si está protegido.",[[16,"Blitzcrank sujeta al rival y Aphelios tiene tiempo para hacer daño."],[170,"Zilean cuida de Aphelios hasta que se hace fuerte."],[137,"Thresh sujeta al rival y Aphelios tiene tiempo para hacer daño."]]],["Ralentiza siempre e inicia peleas desde lejos.",[[128,"Soraka protege a Ashe mientras desgasta de lejos."],[117,"Seraphine protege a Ashe mientras desgasta de lejos."],[83,"Milio protege a Ashe mientras desgasta de lejos."]]],["A final de partida arrasa peleas enteras.",[[107,"Rell sujeta al rival y Aurelion Sol tiene tiempo para hacer daño."],[99,"Pantheon sujeta al rival y Aurelion Sol tiene tiempo para hacer daño."],[71,"Leona sujeta al rival y Aurelion Sol tiene tiempo para hacer daño."]]],["Muy escurridiza y con buenos intercambios.",[[156,"Wukong frena al rival y Aurora aprovecha para hacer daño."],[19,"Briar frena al rival y Aurora aprovecha para hacer daño."],[105,"Rammus frena al rival y Aurora aprovecha para hacer daño."]]],["Daño constante y a distancia al final de partida.",[[155,"Warwick frena al rival y Azir aprovecha para hacer daño."],[23,"Cho'Gath frena al rival y Azir aprovecha para hacer daño."],[94,"Nocturne frena al rival y Azir aprovecha para hacer daño."]]],["Se mueve por todo el mapa ayudando a otras líneas.",[[45,"Bardo protege a Hwei mientras desgasta de lejos."],[131,"Bardo protege a Syndra mientras desgasta de lejos."],[148,"Bardo protege a Vel'Koz mientras desgasta de lejos."]]],["Crece sin límite y controla objetivos.",[[148,"Bel'Veth frena al rival y Vel'Koz aprovecha para hacer daño."],[79,"Malphite frena al rival y Bel'Veth aprovecha para hacer daño."],[155,"Bel'Veth frena al rival y Warwick aprovecha para hacer daño."]]],["Un solo gancho puede decidir una pelea.",[[152,"Blitzcrank atrapa al rival y Viktor lo castiga desde lejos."],[9,"Blitzcrank sujeta al rival y Aphelios tiene tiempo para hacer daño."],[93,"Blitzcrank abre la pelea y Nilah entra detrás a rematar."]]],["Mucho daño en área contra equipos juntos.",[[107,"Rell atrapa al rival y Brand lo castiga desde lejos."],[132,"Tahm Kench protege a Brand mientras desgasta de lejos."],[51,"Jax frena al rival y Brand aprovecha para hacer daño."]]],["El mejor protector frente a disparos.",[[163,"Braum cuida de Yunara hasta que se hace fuerte."],[68,"Braum cuida de Kog'Maw hasta que se hace fuerte."],[168,"Braum cuida de Zeri hasta que se hace fuerte."]]],["Duelos tempranos muy fuertes por su curación.",[[27,"Briar frena al rival y Dr. Mundo aprovecha para hacer daño."],[143,"Briar frena al rival y Udyr aprovecha para hacer daño."],[158,"Briar frena al rival y Xerath aprovecha para hacer daño."]]],["El mayor alcance en línea; presiona torres.",[[86,"La raíz de Morgana permite poner trampas bajo el rival."],[170,"Zilean protege a Caitlyn mientras desgasta de lejos."],[127,"Sona protege a Caitlyn mientras desgasta de lejos."]]],["Aísla y elimina a un objetivo importante.",[[133,"Taliyah frena al rival y Camille aprovecha para hacer daño."],[45,"Camille atrapa al rival y Hwei lo castiga desde lejos."],[117,"Camille atrapa al rival y Seraphine lo castiga desde lejos."]]],["Daño continuo enorme contra tanques.",[[50,"Cassiopeia frena al rival y Jarvan IV aprovecha para hacer daño."],[72,"Cassiopeia frena al rival y Lillia aprovecha para hacer daño."],[121,"Cassiopeia frena al rival y Shyvana aprovecha para hacer daño."]]],["Muy resistente y con ejecución fiable.",[[103,"Cho'Gath frena al rival y Quinn aprovecha para hacer daño."],[148,"Cho'Gath frena al rival y Vel'Koz aprovecha para hacer daño."],[161,"Cho'Gath frena al rival y Yone aprovecha para hacer daño."]]],["Mezcla tipos de daño y acosa de lejos.",[[170,"Zilean mantiene vivo a Corki cuando se acerca a pelear."],[16,"Blitzcrank abre la pelea y Corki entra detrás a rematar."],[88,"Nami mantiene vivo a Corki cuando se acerca a pelear."]]],["Gana casi todos los duelos tempranos.",[[79,"Malphite frena al rival y Darius aprovecha para hacer daño."],[123,"Sion frena al rival y Darius aprovecha para hacer daño."],[147,"Veigar frena al rival y Darius aprovecha para hacer daño."]]],["Entra rápido y daña a todo el grupo.",[[100,"Poppy frena al rival y Diana aprovecha para hacer daño."],[165,"Zaahen frena al rival y Diana aprovecha para hacer daño."],[154,"Volibear frena al rival y Diana aprovecha para hacer daño."]]],["Aguanta muchísimo a final de partida.",[[123,"Sion frena al rival y Dr. Mundo aprovecha para hacer daño."],[19,"Briar frena al rival y Dr. Mundo aprovecha para hacer daño."],[154,"Volibear frena al rival y Dr. Mundo aprovecha para hacer daño."]]],["El tirador con más daño temprano.",[[16,"Blitzcrank abre la pelea y Draven entra detrás a rematar."],[49,"Janna mantiene vivo a Draven cuando se acerca a pelear."],[137,"Thresh abre la pelea y Draven entra detrás a rematar."]]],["Entra y sale con muchísima seguridad.",[[123,"Sion frena al rival y Ekko aprovecha para hacer daño."],[165,"Zaahen frena al rival y Ekko aprovecha para hacer daño."],[133,"Taliyah frena al rival y Ekko aprovecha para hacer daño."]]],["Emboscadas tempranas muy peligrosas.",[[96,"Elise frena al rival y Olaf aprovecha para hacer daño."],[46,"Elise frena al rival y Illaoi aprovecha para hacer daño."],[167,"Elise frena al rival y Zed aprovecha para hacer daño."]]],["Caza objetivos sin que la vean.",[[46,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[89,"Nasus frena al rival y Evelynn aprovecha para hacer daño."],[158,"Xerath frena al rival y Evelynn aprovecha para hacer daño."]]],["Muy seguro gracias a la E y su alcance.",[[17,"Brand y Ezreal desgastan de lejos hasta poder rematar."],[172,"Zyra y Ezreal desgastan de lejos hasta poder rematar."],[170,"Zilean protege a Ezreal mientras desgasta de lejos."]]],["Una entrada sorpresa decide la pelea.",[[89,"Fiddlesticks frena al rival y Nasus aprovecha para hacer daño."],[67,"Fiddlesticks frena al rival y Kled aprovecha para hacer daño."],[62,"Fiddlesticks frena al rival y Kayle aprovecha para hacer daño."]]],["Gana duelos incluso contra tanques.",[[59,"Fiora frena al rival y Karthus aprovecha para hacer daño."],[115,"Sejuani frena al rival y Fiora aprovecha para hacer daño."],[136,"Teemo frena al rival y Fiora aprovecha para hacer daño."]]],["Elimina a rivales frágiles y evita daño.",[[77,"Fizz frena al rival y Lux aprovecha para hacer daño."],[48,"Ivern frena al rival y Fizz aprovecha para hacer daño."],[100,"Poppy frena al rival y Fizz aprovecha para hacer daño."]]],["Muy fuerte contra equipos de daño mágico.",[[147,"Galio sujeta al rival y Veigar tiene tiempo para hacer daño."],[133,"Galio frena al rival y Taliyah aprovecha para hacer daño."],[126,"Galio sujeta al rival y Smolder tiene tiempo para hacer daño."]]],["Daño en área enorme con barriles.",[[105,"Rammus frena al rival y Gangplank aprovecha para hacer daño."],[166,"Zac frena al rival y Gangplank aprovecha para hacer daño."],[130,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."]]],["Sencillo, resistente y con buen remate.",[[130,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[165,"Zaahen frena al rival y Garen aprovecha para hacer daño."],[123,"Sion frena al rival y Garen aprovecha para hacer daño."]]],["Acosa de lejos y luego inicia peleas.",[[167,"Gnar frena al rival y Zed aprovecha para hacer daño."],[15,"Bel'Veth frena al rival y Gnar aprovecha para hacer daño."],[121,"Gnar frena al rival y Shyvana aprovecha para hacer daño."]]],["Separa equipos y salva aliados.",[[89,"Gragas frena al rival y Nasus aprovecha para hacer daño."],[159,"Gragas frena al rival y Xin Zhao aprovecha para hacer daño."],[160,"La E de Gragas detiene al rival y Yasuo prepara el tornado."]]],["Limpia la jungla rápido y pega de cerca.",[[129,"Swain frena al rival y Graves aprovecha para hacer daño."],[67,"Kled y Graves se ayudan bien al atacar juntos al mismo rival."],[156,"Wukong frena al rival y Graves aprovecha para hacer daño."]]],["Derrite tanques en peleas largas.",[[6,"Amumu frena al rival y Gwen aprovecha para hacer daño."],[62,"Kayle y Gwen se ayudan bien al atacar juntos al mismo rival."],[94,"Nocturne frena al rival y Gwen aprovecha para hacer daño."]]],["Llega a las peleas a gran velocidad.",[[148,"Hecarim frena al rival y Vel'Koz aprovecha para hacer daño."],[98,"Ornn frena al rival y Hecarim aprovecha para hacer daño."],[97,"Hecarim frena al rival y Orianna aprovecha para hacer daño."]]],["Defiende una zona casi solo.",[[94,"Nocturne frena al rival y Heimerdinger aprovecha para hacer daño."],[121,"Heimerdinger frena al rival y Shyvana aprovecha para hacer daño."],[78,"Heimerdinger frena al rival y Maestro Yi aprovecha para hacer daño."]]],["Tiene respuesta para casi todo a distancia.",[[100,"Poppy atrapa al rival y Hwei lo castiga desde lejos."],[14,"Bardo protege a Hwei mientras desgasta de lejos."],[21,"Camille atrapa al rival y Hwei lo castiga desde lejos."]]],["Gana peleas de uno contra varios en su zona.",[[27,"Illaoi y Dr. Mundo se ayudan bien al atacar juntos al mismo rival."],[121,"Illaoi y Shyvana se ayudan bien al atacar juntos al mismo rival."],[133,"Taliyah frena al rival y Illaoi aprovecha para hacer daño."]]],["Se mueve entre súbditos y gana duelos.",[[27,"Irelia frena al rival y Dr. Mundo aprovecha para hacer daño."],[172,"Zyra frena al rival y Irelia aprovecha para hacer daño."],[136,"Teemo frena al rival y Irelia aprovecha para hacer daño."]]],["Protege y mejora a sus aliados.",[[35,"Ivern frena al rival y Fizz aprovecha para hacer daño."],[161,"Ivern frena al rival y Yone aprovecha para hacer daño."],[160,"Ivern frena al rival y Yasuo aprovecha para hacer daño."]]],["Corta entradas enemigas como nadie.",[[68,"Janna cuida de Kog'Maw hasta que se hace fuerte."],[160,"Janna mantiene vivo a Yasuo cuando se acerca a pelear."],[147,"Janna cuida de Veigar hasta que se hace fuerte."]]],["Inicia peleas de forma muy clara.",[[7,"Anivia frena al rival y Jarvan IV aprovecha para hacer daño."],[17,"Jarvan IV frena al rival y Brand aprovecha para hacer daño."],[155,"Jarvan IV frena al rival y Warwick aprovecha para hacer daño."]]],["Vence a casi cualquiera que ataque básico.",[[17,"Jax frena al rival y Brand aprovecha para hacer daño."],[99,"Jax frena al rival y Pantheon aprovecha para hacer daño."],[123,"Sion frena al rival y Jax aprovecha para hacer daño."]]],["Acoso muy fuerte desde el principio.",[[92,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[43,"Hecarim frena al rival y Jayce aprovecha para hacer daño."],[70,"Lee Sin frena al rival y Jayce aprovecha para hacer daño."]]],["Daño y ayuda desde muy lejos.",[[148,"Vel'Koz y Jhin desgastan de lejos hasta poder rematar."],[172,"Zyra y Jhin desgastan de lejos hasta poder rematar."],[45,"Hwei y Jhin desgastan de lejos hasta poder rematar."]]],["Gran daño en área en peleas largas.",[[18,"Braum cuida de Jinx hasta que se hace fuerte."],[6,"Amumu sujeta al rival y Jinx tiene tiempo para hacer daño."],[71,"Leona sujeta al rival y Jinx tiene tiempo para hacer daño."]]],["Protege al equipo y también gana duelos.",[[92,"K'Sante frena al rival y Nidalee aprovecha para hacer daño."],[15,"K'Sante frena al rival y Bel'Veth aprovecha para hacer daño."]]],["Mezcla daño físico y mágico y entra a rematar.",[[4,"Alistar abre la pelea y Kai'Sa entra detrás a rematar."],[81,"Maokai abre la pelea y Kai'Sa entra detrás a rematar."],[117,"Seraphine mantiene vivo a Kai'Sa cuando se acerca a pelear."]]],["Asegura objetivos con la E.",[[83,"Milio mantiene vivo a Kalista cuando se acerca a pelear."],[18,"Braum mantiene vivo a Kalista cuando se acerca a pelear."],[137,"Thresh abre la pelea y Kalista entra detrás a rematar."]]],["Muy fuerte en línea y ayuda a perseguir.",[[148,"Karma protege a Vel'Koz mientras desgasta de lejos."],[147,"Karma cuida de Veigar hasta que se hace fuerte."],[54,"Karma cuida de Jinx hasta que se hace fuerte."]]],["Su R afecta a todo el mapa.",[[132,"Tahm Kench frena al rival y Karthus aprovecha para hacer daño."],[3,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[6,"Amumu sujeta al rival y Karthus tiene tiempo para hacer daño."]]],["Muy móvil y letal cuando consigue el nivel 6.",[[72,"Lillia frena al rival y Kassadin aprovecha para hacer daño."],[23,"Cho'Gath frena al rival y Kassadin aprovecha para hacer daño."],[19,"Briar frena al rival y Kassadin aprovecha para hacer daño."]]],["Encadena bajas en peleas caóticas.",[[164,"Yuumi protege a Katarina mientras entra a pelear."],[123,"Sion frena al rival y Katarina aprovecha para hacer daño."],[117,"Seraphine protege a Katarina mientras entra a pelear."]]],["De las más fuertes a final de partida.",[[42,"Kayle y Gwen se ayudan bien al atacar juntos al mismo rival."],[33,"Fiddlesticks frena al rival y Kayle aprovecha para hacer daño."],[105,"Rammus frena al rival y Kayle aprovecha para hacer daño."]]],["Se adapta al equipo enemigo con su forma.",[[44,"Heimerdinger frena al rival y Kayn aprovecha para hacer daño."],[129,"Swain frena al rival y Kayn aprovecha para hacer daño."],[7,"Anivia frena al rival y Kayn aprovecha para hacer daño."]]],["Aturde a todo un equipo.",[[15,"Kennen frena al rival y Bel'Veth aprovecha para hacer daño."],[151,"Kennen frena al rival y Viego aprovecha para hacer daño."],[19,"Briar frena al rival y Kennen aprovecha para hacer daño."]]],["Destruye a quien camina solo.",[[73,"Lissandra frena al rival y Kha'Zix aprovecha para hacer daño."],[141,"Twisted Fate frena al rival y Kha'Zix aprovecha para hacer daño."],[29,"Ekko frena al rival y Kha'Zix aprovecha para hacer daño."]]],["Crece con sus marcas y salva peleas.",[[79,"Malphite frena al rival y Kindred aprovecha para hacer daño."],[120,"Kindred frena al rival y Shen aprovecha para hacer daño."],[73,"Lissandra frena al rival y Kindred aprovecha para hacer daño."]]],["Muy agresivo y con segunda oportunidad.",[[105,"Rammus frena al rival y Kled aprovecha para hacer daño."],[33,"Fiddlesticks frena al rival y Kled aprovecha para hacer daño."],[72,"Lillia frena al rival y Kled aprovecha para hacer daño."]]],["Derrite tanques si lo protegen.",[[135,"Taric cuida de Kog'Maw hasta que se hace fuerte."],[18,"Braum cuida de Kog'Maw hasta que se hace fuerte."],[49,"Janna cuida de Kog'Maw hasta que se hace fuerte."]]],["Muy difícil de atrapar y con daño de golpe.",[[15,"Bel'Veth frena al rival y LeBlanc aprovecha para hacer daño."],[19,"Briar frena al rival y LeBlanc aprovecha para hacer daño."],[84,"LeBlanc y Miss Fortune desgastan de lejos hasta poder rematar."]]],["Muy fuerte al principio y con mucha movilidad.",[[141,"Lee Sin frena al rival y Twisted Fate aprovecha para hacer daño."],[52,"Lee Sin frena al rival y Jayce aprovecha para hacer daño."],[158,"Lee Sin frena al rival y Xerath aprovecha para hacer daño."]]],["Entrada muy fiable con mucho control.",[[59,"Leona sujeta al rival y Karthus tiene tiempo para hacer daño."],[129,"Leona atrapa al rival y Swain lo castiga desde lejos."],[11,"Leona sujeta al rival y Aurelion Sol tiene tiempo para hacer daño."]]],["Muy veloz y gran R de equipo.",[[111,"Lillia frena al rival y Riven aprovecha para hacer daño."],[47,"Lillia frena al rival y Irelia aprovecha para hacer daño."],[67,"Lillia frena al rival y Kled aprovecha para hacer daño."]]],["Control fiable para atrapar a alguien.",[[123,"Sion frena al rival y Lissandra aprovecha para hacer daño."],[151,"Lissandra frena al rival y Viego aprovecha para hacer daño."],[156,"Lissandra frena al rival y Wukong aprovecha para hacer daño."]]],["Persigue bien y remata a rivales heridos.",[[139,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[159,"Xin Zhao frena al rival y Locke aprovecha para hacer daño."],[41,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."]]],["Muy fuerte en la fase de líneas.",[[164,"Yuumi mantiene vivo a Lucian cuando se acerca a pelear."],[83,"Milio mantiene vivo a Lucian cuando se acerca a pelear."],[88,"La E de Nami mejora los disparos dobles de Lucian."]]],["Protege a un tirador mejor que casi nadie.",[[68,"Lulu acelera los ataques de Kog'Maw y aleja a quien le salta."],[142,"Lulu acelera los ataques de Twitch y lo protege al aparecer."],[138,"Lulu mantiene vivo a Tristana cuando se acerca a pelear."]]],["Atrapa y remata desde muy lejos.",[[99,"Pantheon atrapa al rival y Lux lo castiga desde lejos."],[35,"Fizz frena al rival y Lux aprovecha para hacer daño."],[80,"Lux y Malzahar desgastan de lejos hasta poder rematar."]]],["Limpia peleas cuando faltan controles.",[[17,"Brand frena al rival y Maestro Yi aprovecha para hacer daño."],[44,"Heimerdinger frena al rival y Maestro Yi aprovecha para hacer daño."],[122,"Singed frena al rival y Maestro Yi aprovecha para hacer daño."]]],["La mejor respuesta a equipos de daño físico.",[[25,"Malphite frena al rival y Darius aprovecha para hacer daño."],[66,"Malphite frena al rival y Kindred aprovecha para hacer daño."],[123,"Sion frena al rival y Malphite aprovecha para hacer daño."]]],["Control asegurado sobre un enemigo.",[[121,"Malzahar frena al rival y Shyvana aprovecha para hacer daño."],[77,"Lux y Malzahar desgastan de lejos hasta poder rematar."],[150,"Vi frena al rival y Malzahar aprovecha para hacer daño."]]],["Control muy fiable y buena visión.",[[126,"Maokai sujeta al rival y Smolder tiene tiempo para hacer daño."],[118,"Maokai frena al rival y Sett aprovecha para hacer daño."],[84,"Maokai atrapa al rival y Miss Fortune lo castiga desde lejos."]]],["Acosa de lejos y anula disparos.",[[128,"Soraka protege a Mel mientras desgasta de lejos."],[4,"Alistar atrapa al rival y Mel lo castiga desde lejos."],[105,"Rammus frena al rival y Mel aprovecha para hacer daño."]]],["Hace mucho más seguro a su tirador.",[[57,"Milio mantiene vivo a Kalista cuando se acerca a pelear."],[146,"Milio cuida de Vayne hasta que se hace fuerte."],[126,"Milio cuida de Smolder hasta que se hace fuerte."]]],["Su R destroza equipos inmovilizados.",[[6,"Amumu atrapa al rival y Miss Fortune lo castiga desde lejos."],[81,"Maokai atrapa al rival y Miss Fortune lo castiga desde lejos."],[71,"Leona inmoviliza y Miss Fortune lanza su R sobre el grupo."]]],["Saca de la pelea al mejor enemigo.",[[27,"Mordekaiser y Dr. Mundo se ayudan bien al atacar juntos al mismo rival."],[2,"Akali y Mordekaiser se ayudan bien al atacar juntos al mismo rival."],[0,"Aatrox frena al rival y Mordekaiser aprovecha para hacer daño."]]],["Anula el control del equipo rival.",[[59,"Morgana desgasta pronto y da margen a Karthus para crecer."],[158,"Morgana y Xerath desgastan de lejos hasta poder rematar."],[129,"Morgana y Swain desgastan de lejos hasta poder rematar."]]],["Persigue y encadena bajas.",[[136,"Teemo frena al rival y Naafiri aprovecha para hacer daño."],[143,"Udyr frena al rival y Naafiri aprovecha para hacer daño."],[23,"Cho'Gath frena al rival y Naafiri aprovecha para hacer daño."]]],["Muy completa: cura, daño y control.",[[160,"Nami mantiene vivo a Yasuo cuando se acerca a pelear."],[152,"Nami protege a Viktor mientras desgasta de lejos."],[158,"Nami protege a Xerath mientras desgasta de lejos."]]],["Imparable si acumula muchos remates.",[[33,"Fiddlesticks frena al rival y Nasus aprovecha para hacer daño."],[25,"Darius frena al rival y Nasus aprovecha para hacer daño."],[40,"Gragas frena al rival y Nasus aprovecha para hacer daño."]]],["Mucho control seguido.",[[45,"Nautilus atrapa al rival y Hwei lo castiga desde lejos."],[129,"Nautilus atrapa al rival y Swain lo castiga desde lejos."],[169,"Nautilus atrapa al rival y Ziggs lo castiga desde lejos."]]],["Entrada sorpresa con gran control.",[[116,"Neeko y Senna desgastan de lejos hasta poder rematar."],[147,"Neeko desgasta pronto y da margen a Veigar para crecer."],[151,"Neeko frena al rival y Viego aprovecha para hacer daño."]]],["Limpia rápido y presiona desde el principio.",[[134,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[36,"Galio frena al rival y Nidalee aprovecha para hacer daño."],[141,"Twisted Fate frena al rival y Nidalee aprovecha para hacer daño."]]],["Muy fuerte de cerca en peleas de equipo.",[[148,"Vel'Koz baja la vida del rival y Nilah entra a rematar."],[116,"Senna mantiene vivo a Nilah cuando se acerca a pelear."],[16,"Blitzcrank abre la pelea y Nilah entra detrás a rematar."]]],["Llega a cualquiera desde muy lejos.",[[44,"Nocturne frena al rival y Heimerdinger aprovecha para hacer daño."],[42,"Nocturne frena al rival y Gwen aprovecha para hacer daño."],[129,"Nocturne frena al rival y Swain aprovecha para hacer daño."]]],["Controla dragones y emboscadas tempranas.",[[46,"Nunu y Willump frena al rival y Illaoi aprovecha para hacer daño."],[60,"Nunu y Willump frena al rival y Kassadin aprovecha para hacer daño."],[132,"Nunu y Willump frena al rival y Tahm Kench aprovecha para hacer daño."]]],["No se le puede parar durante su R.",[[105,"Rammus frena al rival y Olaf aprovecha para hacer daño."],[115,"Sejuani frena al rival y Olaf aprovecha para hacer daño."],[30,"Elise frena al rival y Olaf aprovecha para hacer daño."]]],["R capaz de ganar una pelea sola.",[[15,"Bel'Veth frena al rival y Orianna aprovecha para hacer daño."],[43,"Hecarim frena al rival y Orianna aprovecha para hacer daño."],[50,"Orianna pone la bola en Jarvan y este la lleva al centro del rival."]]],["Aguanta y empieza peleas desde lejos.",[[134,"Ornn frena al rival y Talon aprovecha para hacer daño."],[19,"Briar frena al rival y Ornn aprovecha para hacer daño."],[121,"Ornn frena al rival y Shyvana aprovecha para hacer daño."]]],["Dominante en los primeros niveles.",[[11,"Pantheon sujeta al rival y Aurelion Sol tiene tiempo para hacer daño."],[105,"Rammus frena al rival y Pantheon aprovecha para hacer daño."],[77,"Pantheon atrapa al rival y Lux lo castiga desde lejos."]]],["Anula a campeones que saltan.",[[45,"Poppy atrapa al rival y Hwei lo castiga desde lejos."],[169,"Poppy atrapa al rival y Ziggs lo castiga desde lejos."],[26,"Poppy frena al rival y Diana aprovecha para hacer daño."]]],["Genera oro y castiga a heridos.",[[153,"Pyke atrapa al rival y Vladimir lo castiga desde lejos."],[152,"Pyke atrapa al rival y Viktor lo castiga desde lejos."],[126,"Pyke sujeta al rival y Smolder tiene tiempo para hacer daño."]]],["R devastadora en pasillos y ríos.",[[29,"Ekko frena al rival y Qiyana aprovecha para hacer daño."],[92,"Qiyana frena al rival y Nidalee aprovecha para hacer daño."],[33,"Fiddlesticks frena al rival y Qiyana aprovecha para hacer daño."]]],["Castiga a campeones cuerpo a cuerpo.",[[23,"Cho'Gath frena al rival y Quinn aprovecha para hacer daño."],[149,"Quinn frena al rival y Vex aprovecha para hacer daño."],[121,"Quinn frena al rival y Shyvana aprovecha para hacer daño."]]],["Entradas rapidísimas con salida.",[[117,"Rakan atrapa al rival y Seraphine lo castiga desde lejos."],[147,"Rakan sujeta al rival y Veigar tiene tiempo para hacer daño."],[168,"Rakan sujeta al rival y Zeri tiene tiempo para hacer daño."]]],["Tortura a equipos de ataques básicos.",[[99,"Rammus frena al rival y Pantheon aprovecha para hacer daño."],[96,"Rammus frena al rival y Olaf aprovecha para hacer daño."],[67,"Rammus frena al rival y Kled aprovecha para hacer daño."]]],["Emboscadas tempranas muy buenas.",[[131,"Rek'Sai frena al rival y Syndra aprovecha para hacer daño."],[136,"Rek'Sai frena al rival y Teemo aprovecha para hacer daño."],[74,"Rek'Sai frena al rival y Locke aprovecha para hacer daño."]]],["Una de las mejores entradas en grupo.",[[11,"Rell sujeta al rival y Aurelion Sol tiene tiempo para hacer daño."],[17,"Rell atrapa al rival y Brand lo castiga desde lejos."],[148,"Rell atrapa al rival y Vel'Koz lo castiga desde lejos."]]],["Castiga a equipos con mucho ataque básico.",[[68,"Renata Glasc cuida de Kog'Maw hasta que se hace fuerte."],[142,"Renata Glasc cuida de Twitch hasta que se hace fuerte."],[54,"Renata Glasc cuida de Jinx hasta que se hace fuerte."]]],["Gana la mayoría de duelos tempranos.",[[172,"Zyra frena al rival y Renekton aprovecha para hacer daño."],[25,"Darius frena al rival y Renekton aprovecha para hacer daño."],[42,"Renekton frena al rival y Gwen aprovecha para hacer daño."]]],["Elimina a un tirador en un instante.",[[98,"Ornn frena al rival y Rengar aprovecha para hacer daño."],[141,"Rengar frena al rival y Twisted Fate aprovecha para hacer daño."],[148,"Rengar frena al rival y Vel'Koz aprovecha para hacer daño."]]],["Muy móvil y con mucho techo de habilidad.",[[72,"Lillia frena al rival y Riven aprovecha para hacer daño."],[23,"Cho'Gath frena al rival y Riven aprovecha para hacer daño."],[121,"Riven frena al rival y Shyvana aprovecha para hacer daño."]]],["Su R parte peleas en dos.",[[65,"Rumble frena al rival y Kha'Zix aprovecha para hacer daño."]]],["Daño continuo muy alto al final.",[[166,"Zac frena al rival y Ryze aprovecha para hacer daño."],[121,"Ryze frena al rival y Shyvana aprovecha para hacer daño."],[19,"Briar frena al rival y Ryze aprovecha para hacer daño."]]],["Encadena bajas en peleas cercanas.",[[135,"Taric mantiene vivo a Samira cuando se acerca a pelear."],[90,"Nautilus abre la pelea y Samira entra detrás a rematar."],[71,"Leona abre la pelea y Samira entra detrás a rematar."]]],["Mucho control para su equipo.",[[165,"Sejuani frena al rival y Zaahen aprovecha para hacer daño."],[139,"Sejuani frena al rival y Trundle aprovecha para hacer daño."],[96,"Sejuani frena al rival y Olaf aprovecha para hacer daño."]]],["Cura, pega y ayuda desde muy lejos.",[[91,"Neeko y Senna desgastan de lejos hasta poder rematar."],[59,"Senna cuida de Karthus hasta que se hace fuerte."],[160,"Senna mantiene vivo a Yasuo cuando se acerca a pelear."]]],["Una R larga puede ganar la pelea.",[[132,"Tahm Kench protege a Seraphine mientras desgasta de lejos."],[120,"Shen atrapa al rival y Seraphine lo castiga desde lejos."],[61,"Seraphine protege a Katarina mientras entra a pelear."]]],["Gana peleas cuerpo a cuerpo.",[[81,"Maokai frena al rival y Sett aprovecha para hacer daño."],[105,"Rammus frena al rival y Sett aprovecha para hacer daño."],[72,"Lillia frena al rival y Sett aprovecha para hacer daño."]]],["Molesta por todo el mapa.",[[169,"Shaco y Ziggs desgastan de lejos hasta poder rematar."],[42,"Shaco frena al rival y Gwen aprovecha para hacer daño."],[162,"Shaco frena al rival y Yorick aprovecha para hacer daño."]]],["Salva aliados en cualquier parte.",[[147,"Shen sujeta al rival y Veigar tiene tiempo para hacer daño."],[117,"Shen atrapa al rival y Seraphine lo castiga desde lejos."],[169,"Shen atrapa al rival y Ziggs lo castiga desde lejos."]]],["En forma de dragón domina las peleas.",[[7,"Anivia frena al rival y Shyvana aprovecha para hacer daño."],[80,"Malzahar frena al rival y Shyvana aprovecha para hacer daño."],[44,"Heimerdinger frena al rival y Shyvana aprovecha para hacer daño."]]],["Vuelve loco a quien lo persigue.",[[139,"Singed frena al rival y Trundle aprovecha para hacer daño."],[143,"Udyr frena al rival y Singed aprovecha para hacer daño."],[155,"Warwick frena al rival y Singed aprovecha para hacer daño."]]],["Muy resistente y presiona torres.",[[27,"Sion frena al rival y Dr. Mundo aprovecha para hacer daño."],[29,"Sion frena al rival y Ekko aprovecha para hacer daño."],[147,"Sion frena al rival y Veigar aprovecha para hacer daño."]]],["Limpia oleadas muy rápido.",[[135,"Taric protege a Sivir mientras desgasta de lejos."],[18,"Braum protege a Sivir mientras desgasta de lejos."],[100,"Poppy atrapa al rival y Sivir lo castiga desde lejos."]]],["Resistente y con gran secuestro.",[[89,"Skarner frena al rival y Nasus aprovecha para hacer daño."],[167,"Skarner frena al rival y Zed aprovecha para hacer daño."],[161,"Skarner frena al rival y Yone aprovecha para hacer daño."]]],["Con muchas cargas daña a todo el equipo.",[[81,"Maokai sujeta al rival y Smolder tiene tiempo para hacer daño."],[4,"Alistar sujeta al rival y Smolder tiene tiempo para hacer daño."],[132,"Tahm Kench cuida de Smolder hasta que se hace fuerte."]]],["Mejora a todo su equipo en grupo.",[[129,"Sona protege a Swain mientras desgasta de lejos."],[169,"Sona protege a Ziggs mientras desgasta de lejos."],[68,"Sona cuida de Kog'Maw hasta que se hace fuerte."]]],["Curación enorme para su equipo.",[[160,"Soraka mantiene vivo a Yasuo cuando se acerca a pelear."],[10,"Soraka protege a Ashe mientras desgasta de lejos."],[146,"Soraka cuida de Vayne hasta que se hace fuerte."]]],["Muy difícil de matar en pelea larga.",[[127,"Sona protege a Swain mientras desgasta de lejos."],[135,"Taric protege a Swain mientras desgasta de lejos."],[71,"Leona atrapa al rival y Swain lo castiga desde lejos."]]],["Se adapta usando la mejor R enemiga.",[[38,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[62,"Kayle y Sylas se ayudan bien al atacar juntos al mismo rival."],[120,"Shen frena al rival y Sylas aprovecha para hacer daño."]]],["Elimina a un objetivo desde lejos.",[[107,"Rell atrapa al rival y Syndra lo castiga desde lejos."],[105,"Rammus frena al rival y Syndra aprovecha para hacer daño."],[14,"Bardo protege a Syndra mientras desgasta de lejos."]]],["Aguanta mucho y salva a un aliado.",[[117,"Tahm Kench protege a Seraphine mientras desgasta de lejos."],[59,"Tahm Kench frena al rival y Karthus aprovecha para hacer daño."],[17,"Tahm Kench protege a Brand mientras desgasta de lejos."]]],["Se mueve por el mapa y corta caminos.",[[21,"Taliyah frena al rival y Camille aprovecha para hacer daño."],[36,"Galio frena al rival y Taliyah aprovecha para hacer daño."],[29,"Taliyah frena al rival y Ekko aprovecha para hacer daño."]]],["Llega a otras líneas antes que nadie.",[[92,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."],[121,"Talon y Shyvana se ayudan bien al atacar juntos al mismo rival."],[42,"Mezclan daño físico y mágico: cuesta más defenderse de los dos."]]],["Cambia una pelea con la R a tiempo.",[[129,"Taric protege a Swain mientras desgasta de lejos."],[68,"Taric cuida de Kog'Maw hasta que se hace fuerte."],[168,"Taric cuida de Zeri hasta que se hace fuerte."]]],["Desespera a campeones de ataque básico.",[[87,"Teemo frena al rival y Naafiri aprovecha para hacer daño."],[147,"Teemo desgasta pronto y da margen a Veigar para crecer."],[123,"Sion frena al rival y Teemo aprovecha para hacer daño."]]],["Engancha rivales y salva aliados.",[[148,"Thresh atrapa al rival y Vel'Koz lo castiga desde lejos."],[152,"Thresh atrapa al rival y Viktor lo castiga desde lejos."],[147,"Thresh sujeta al rival y Veigar tiene tiempo para hacer daño."]]],["Derriba torres y remata con saltos.",[[164,"Yuumi mantiene vivo a Tristana cuando se acerca a pelear."],[18,"Braum mantiene vivo a Tristana cuando se acerca a pelear."],[127,"Sona mantiene vivo a Tristana cuando se acerca a pelear."]]],["Vence a tanques y derriba torres.",[[122,"Singed frena al rival y Trundle aprovecha para hacer daño."],[136,"Teemo frena al rival y Trundle aprovecha para hacer daño."],[115,"Sejuani frena al rival y Trundle aprovecha para hacer daño."]]],["Muy peligroso solo en una línea.",[[136,"Teemo frena al rival y Tryndamere aprovecha para hacer daño."],[6,"Amumu frena al rival y Tryndamere aprovecha para hacer daño."],[105,"Rammus frena al rival y Tryndamere aprovecha para hacer daño."]]],["Aparece en otras líneas y aturde.",[[143,"Udyr frena al rival y Twisted Fate aprovecha para hacer daño."],[29,"Ekko frena al rival y Twisted Fate aprovecha para hacer daño."],[92,"Twisted Fate frena al rival y Nidalee aprovecha para hacer daño."]]],["Aparece por un lado y destroza equipos.",[[135,"Taric cuida de Twitch hasta que se hace fuerte."],[136,"Teemo desgasta pronto y da margen a Twitch para crecer."],[18,"Braum cuida de Twitch hasta que se hace fuerte."]]],["Rápido, resistente y sencillo de entender.",[[19,"Briar frena al rival y Udyr aprovecha para hacer daño."],[148,"Udyr frena al rival y Vel'Koz aprovecha para hacer daño."],[122,"Udyr frena al rival y Singed aprovecha para hacer daño."]]],["Fuerte en duelos y con ejecución.",[[167,"Urgot frena al rival y Zed aprovecha para hacer daño."],[6,"Amumu frena al rival y Urgot aprovecha para hacer daño."],[121,"Urgot frena al rival y Shyvana aprovecha para hacer daño."]]],["Acoso lejano y buen inicio de pelea.",[[18,"Braum protege a Varus mientras desgasta de lejos."],[128,"Soraka protege a Varus mientras desgasta de lejos."],[71,"Leona atrapa al rival y Varus lo castiga desde lejos."]]],["Elimina tanques y duelistas.",[[128,"Soraka cuida de Vayne hasta que se hace fuerte."],[166,"Zac frena al rival y Vayne aprovecha para hacer daño."],[83,"Milio cuida de Vayne hasta que se hace fuerte."]]],["Puede eliminar a cualquiera al final.",[[123,"Sion frena al rival y Veigar aprovecha para hacer daño."],[36,"Galio sujeta al rival y Veigar tiene tiempo para hacer daño."],[120,"Shen sujeta al rival y Veigar tiene tiempo para hacer daño."]]],["Daño verdadero desde muy lejos.",[[58,"Karma protege a Vel'Koz mientras desgasta de lejos."],[15,"Bel'Veth frena al rival y Vel'Koz aprovecha para hacer daño."],[107,"Rell atrapa al rival y Vel'Koz lo castiga desde lejos."]]],["Pesadilla de campeones que saltan.",[[103,"Quinn frena al rival y Vex aprovecha para hacer daño."],[156,"Wukong frena al rival y Vex aprovecha para hacer daño."],[121,"Vex frena al rival y Shyvana aprovecha para hacer daño."]]],["Llega segura al rival más importante.",[[80,"Vi frena al rival y Malzahar aprovecha para hacer daño."],[11,"Vi frena al rival y Aurelion Sol aprovecha para hacer daño."],[26,"Vi frena al rival y Diana aprovecha para hacer daño."]]],["Encadena bajas usando cuerpos enemigos.",[[166,"Zac frena al rival y Viego aprovecha para hacer daño."],[73,"Lissandra frena al rival y Viego aprovecha para hacer daño."],[122,"Viego frena al rival y Singed aprovecha para hacer daño."]]],["Muy fuerte en zonas estrechas.",[[100,"Poppy atrapa al rival y Viktor lo castiga desde lejos."],[16,"Blitzcrank atrapa al rival y Viktor lo castiga desde lejos."],[4,"Alistar atrapa al rival y Viktor lo castiga desde lejos."]]],["Cura mucho y resiste al final.",[[123,"Sion frena al rival y Vladimir aprovecha para hacer daño."],[101,"Pyke atrapa al rival y Vladimir lo castiga desde lejos."],[105,"Rammus frena al rival y Vladimir aprovecha para hacer daño."]]],["Pelea bajo torre y aguanta mucho.",[[27,"Volibear frena al rival y Dr. Mundo aprovecha para hacer daño."],[26,"Volibear frena al rival y Diana aprovecha para hacer daño."],[99,"Volibear frena al rival y Pantheon aprovecha para hacer daño."]]],["Muy fácil de usar y bueno en duelos.",[[42,"Warwick frena al rival y Gwen aprovecha para hacer daño."],[122,"Warwick frena al rival y Singed aprovecha para hacer daño."],[15,"Bel'Veth frena al rival y Warwick aprovecha para hacer daño."]]],["Gran entrada para peleas de equipo.",[[12,"Wukong frena al rival y Aurora aprovecha para hacer daño."],[169,"Wukong frena al rival y Ziggs aprovecha para hacer daño."],[73,"Lissandra frena al rival y Wukong aprovecha para hacer daño."]]],["Se defiende sola con plumas y R.",[[16,"Blitzcrank atrapa al rival y Xayah lo castiga desde lejos."],[88,"Nami protege a Xayah mientras desgasta de lejos."],[128,"Soraka protege a Xayah mientras desgasta de lejos."]]],["El que más lejos acosa.",[[17,"Brand y Xerath desgastan de lejos hasta poder rematar."],[165,"Zaahen frena al rival y Xerath aprovecha para hacer daño."],[19,"Briar frena al rival y Xerath aprovecha para hacer daño."]]],["Muy fuerte en peleas tempranas.",[[40,"Gragas frena al rival y Xin Zhao aprovecha para hacer daño."],[118,"Xin Zhao frena al rival y Sett aprovecha para hacer daño."],[158,"Xin Zhao frena al rival y Xerath aprovecha para hacer daño."]]],["Muy móvil y anula disparos.",[[172,"Zyra frena al rival y Yasuo aprovecha para hacer daño."],[128,"Soraka mantiene vivo a Yasuo cuando se acerca a pelear."],[135,"Taric mantiene vivo a Yasuo cuando se acerca a pelear."]]],["Entra con la E y vuelve a salvo.",[[48,"Ivern frena al rival y Yone aprovecha para hacer daño."],[23,"Cho'Gath frena al rival y Yone aprovecha para hacer daño."],[172,"Zyra frena al rival y Yone aprovecha para hacer daño."]]],["Imparable empujando una línea.",[[165,"Zaahen frena al rival y Yorick aprovecha para hacer daño."],[119,"Shaco frena al rival y Yorick aprovecha para hacer daño."],[6,"Amumu frena al rival y Yorick aprovecha para hacer daño."]]],["Gran daño a grupos cuando activa la R.",[[18,"Braum cuida de Yunara hasta que se hace fuerte."],[6,"Amumu sujeta al rival y Yunara tiene tiempo para hacer daño."],[16,"Blitzcrank sujeta al rival y Yunara tiene tiempo para hacer daño."]]],["Muy segura y buena con campeones fuertes.",[[61,"Yuumi protege a Katarina mientras entra a pelear."],[160,"Yuumi mantiene vivo a Yasuo cuando se acerca a pelear."],[75,"Yuumi mantiene vivo a Lucian cuando se acerca a pelear."]]],["Peleas largas: crece y puede volver.",[[29,"Zaahen frena al rival y Ekko aprovecha para hacer daño."],[27,"Zaahen frena al rival y Dr. Mundo aprovecha para hacer daño."],[115,"Sejuani frena al rival y Zaahen aprovecha para hacer daño."]]],["Entra desde donde no lo esperan.",[[151,"Zac frena al rival y Viego aprovecha para hacer daño."],[113,"Zac frena al rival y Ryze aprovecha para hacer daño."],[155,"Zac frena al rival y Warwick aprovecha para hacer daño."]]],["Elimina a un frágil y escapa.",[[172,"Zyra frena al rival y Zed aprovecha para hacer daño."],[105,"Rammus frena al rival y Zed aprovecha para hacer daño."],[144,"Urgot frena al rival y Zed aprovecha para hacer daño."]]],["Se mueve mucho mientras dispara.",[[135,"Taric cuida de Zeri hasta que se hace fuerte."],[18,"Braum cuida de Zeri hasta que se hace fuerte."],[164,"Yuumi va subida a Zeri y la sigue a toda velocidad."]]],["Destruye torres y limpia oleadas.",[[100,"Poppy atrapa al rival y Ziggs lo castiga desde lejos."],[127,"Sona protege a Ziggs mientras desgasta de lejos."],[136,"Teemo y Ziggs desgastan de lejos hasta poder rematar."]]],["Salva al jugador más importante.",[[45,"Zilean protege a Hwei mientras desgasta de lejos."],[24,"Zilean mantiene vivo a Corki cuando se acerca a pelear."],[68,"Zilean cuida de Kog'Maw hasta que se hace fuerte."]]],["Un solo acierto puede eliminar a alguien.",[[105,"Rammus frena al rival y Zoe aprovecha para hacer daño."],[121,"Zoe frena al rival y Shyvana aprovecha para hacer daño."],[43,"Hecarim frena al rival y Zoe aprovecha para hacer daño."]]],["Mucho daño y control en pasillos.",[[160,"Zyra frena al rival y Yasuo aprovecha para hacer daño."],[109,"Zyra frena al rival y Renekton aprovecha para hacer daño."],[47,"Zyra frena al rival y Irelia aprovecha para hacer daño."]]]]};
+const TIERS755=[['Sin nivel','#8f88a3','#4b4459'],['Hierro','#b3acc4','#5a5368'],['Bronce','#f0a679','#8a4a2a'],['Plata','#eef3ff','#7f8bab'],['Oro','#ffe08a','#c07f1c'],['Platino','#8ff5e6','#1f8f96'],['Esmeralda','#7dffb8','#128a58'],['Diamante','#a9c7ff','#4257e0'],['Maestro','#e6a8ff','#8433d6'],['Gran maestro','#ff9ca8','#c4244a'],['Aspirante','#fff3c4','#38a8ff']];
+const GLYPH755={bajas:'M12 1.500 14 4v8.500l-2 2-2-2V4zM6.500 13h11v2.500h-4.200V19h-2.600v-3.500H6.500zM10.500 20h3v2.500h-3z',
+tanque:'M12 1.500 20.500 4.500v7C20.500 17 17 20.800 12 22.800 7 20.800 3.500 17 3.500 11.500v-7zM12 5 7 6.700v5c0 3.400 2 5.900 5 7.300z',
+vision:'M12 5c5 0 8.700 4 10.500 7-1.800 3-5.500 7-10.500 7S3.300 15 1.500 12C3.300 9 7 5 12 5zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.200a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z',
+victoria:'M6 2h12v2.500h4V8c0 3-2 5-4.800 5.300A6 6 0 0 1 13.300 16v2.500H17V22H7v-3.500h3.700V16a6 6 0 0 1-3.900-2.700C4 13 2 11 2 8V4.500h4zM4.300 6.800V8c0 1.300.7 2.300 1.900 2.700A9 9 0 0 1 6 9V6.800zm13.700 0V9c0 .6 0 1.200-.2 1.700C19 10.300 19.700 9.300 19.700 8V6.800z'};
+const mix755=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const poly755=(p,f,x='')=>`<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" ${x}/>`;
+const ring755=(n,r,cx=60,cy=60,a=-90,sx=1)=>Array.from({length:n},(_,i)=>{let t=(a+i*360/n)*Math.PI/180;return [cx+r*sx*Math.cos(t),cy+r*Math.sin(t)]});
+const both755=s=>s+`<g transform="matrix(-1 0 0 1 120 0)">${s}</g>`;
+// Pluma en dos tonos: la luz arriba y la sombra abajo.
+const feather755=(x,y,a,l,w,L,D)=>`<g transform="translate(${x} ${y}) rotate(${-a})"><path d="M0 ${-w*.35}Q${l*.45} ${-w} ${l} ${-w*.1}L0 ${w*.12}z" fill="${L}"/><path d="M0 ${w*.12}L${l} ${-w*.1}Q${l*.6} ${w*.75} 0 ${w*.5}z" fill="${D}"/></g>`;
+function wings755(n,L,D,x=84,y=70,l=30,w=9,a0=2,da=17){let s='';for(let i=0;i<n;i++)s+=feather755(x-i*1.500,y-i*4.500,a0+i*da,l+i*2.500-(i===n-1&&n>3?3:0),w,mix755(L,D,.12+i*.07),mix755(D,'#120b1e',.12+i*.05));return both755(s)}
+function crown755(cy,s,L,D,n=5){let p=[[60-15*s,cy]],k=n===3?[[-15,-9],[-7,-4],[0,-14],[7,-4],[15,-9]]:[[-17,-9],[-10,-3.500],[-8.500,-13],[-3.500,-5],[0,-17],[3.500,-5],[8.500,-13],[10,-3.500],[17,-9]];p.push(...k.map(([x,y])=>[60+x*s,cy+y*s]),[60+15*s,cy]);let half=[...p.filter(q=>q[0]>=60),[60,cy]];return poly755(p,L,`stroke="#160e24" stroke-width="2" stroke-linejoin="round"`)+poly755(half,D,'opacity=".55"')+`<rect x="${60-14*s}" y="${cy-1}" width="${28*s}" height="${4*s}" rx="1.500" fill="${D}"/>`+k.filter((_,i)=>i%2===0).map(([x,y])=>`<circle cx="${60+x*s}" cy="${cy+y*s}" r="${1.700*s}" fill="#fff"/>`).join('')}
+function gem755(cx,cy,r,L,D,sx=.72){let p=ring755(4,r,cx,cy,-90,sx),c=[cx,cy];return poly755(p,D,'stroke="#160e24" stroke-width="2.500" stroke-linejoin="round"')+poly755([p[3],p[0],c],mix755(L,'#ffffff',.55))+poly755([p[0],p[1],c],L)+poly755([p[1],p[2],c],D)+poly755([p[2],p[3],c],mix755(L,D,.45))}
+const uri755=(L,D,body,box='0 0 120 120')=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="240" height="240"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix755(L,'#ffffff',.35)}"/><stop offset=".45" stop-color="${L}"/><stop offset="1" stop-color="${D}"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${L}"/></linearGradient><radialGradient id="p" cx=".5" cy=".32" r=".8"><stop offset="0" stop-color="${mix755('#3b2a5e',D,.45)}"/><stop offset="1" stop-color="#150e22"/></radialGradient><radialGradient id="h"><stop offset=".45" stop-color="${L}" stop-opacity=".55"/><stop offset="1" stop-color="${L}" stop-opacity="0"/></radialGradient></defs>${body}</svg>`);
+const art755={};
+function badgeArt755(glyph,tier){
+ let key=glyph+tier;if(art755[key])return art755[key];let t=Math.max(0,Math.min(10,tier)),[,L,D]=TIERS755[t],s='',cy=63,edge='stroke="#160e24" stroke-width="2.500" stroke-linejoin="round"';
+ if(t>=7)s+=`<circle cx="60" cy="${cy}" r="58" fill="url(#h)" opacity="${.35+.12*(t-7)}"/>`;
+ if(t>=9)s+=ring755(t===10?24:16,54,60,cy).map((q,i)=>{let a=Math.atan2(q[1]-cy,q[0]-60),r=i%2?48:56,b=.05;return poly755([[60+38*Math.cos(a-b),cy+38*Math.sin(a-b)],[60+r*Math.cos(a),cy+r*Math.sin(a)],[60+38*Math.cos(a+b),cy+38*Math.sin(a+b)]],t===10?mix755('#ffd76a',D,i%2*.6):L,'opacity=".8"')}).join('');
+ let nw=[0,0,0,0,0,2,3,3,4,4,5][t];if(nw)s+=wings755(nw,t===10?'#ffe28f':L,t===10?'#d08a20':D,86,76,16+nw*3,8.500,4,18);
+ if(t===3||t===4)s+=both755(poly755([[90,48],[103,56],[103,70],[90,78]],D,edge)+poly755([[90,52],[99,58],[99,62],[90,62]],L));
+ s+=poly755(ring755(6,42,60,cy),'url(#m)',edge)+poly755(ring755(6,36,60,cy),'#160e24')+poly755(ring755(6,33.500,60,cy),'url(#p)');
+ let h=ring755(6,33.500,60,cy);s+=poly755([h[5],h[0],h[1],[60,cy]],'#ffffff','opacity=".06"')+poly755([h[2],h[3],h[4],[60,cy]],'#000000','opacity=".22"');
+ if(t>=4)s+=poly755(ring755(6,30,60,cy),'none',`stroke="${L}" stroke-width="1.200" opacity=".55"`);
+ if(t>=2){let v=ring755(6,41,60,cy);for(let i of t===2?[2,4]:[1,2,4,5])s+=gem755(v[i][0],v[i][1],t>=6?6:4.500,L,D,1)}
+ s+=`<g transform="translate(${60-23.500} ${cy-22}) scale(1.960)"><path d="${GLYPH755[glyph]}" transform="translate(0 1)" fill="#0d0817" opacity=".6"/><path d="${GLYPH755[glyph]}" fill="${t?'url(#g)':'#8f88a3'}" fill-rule="evenodd"/></g>`;
+ if(t>=8)s+=crown755(25,t===10?1.150:.95,t===10?'#ffe28f':L,t===10?'#d08a20':D,t===8?3:5);else if(t>=4)s+=gem755(60,21,t>=6?11:8.500,L,D);
+ if(t>=6)s+=poly755([[38,97],[60,109],[82,97],[82,103],[60,117],[38,103]],'url(#m)',edge)+(t>=9?gem755(60,108,7,'#ffffff',L,1):'');
+ else if(t>=3)s+=gem755(60,105,6,L,D,1);
+ return art755[key]=uri755(L,D,s,t<3?'10 13 100 100':t<6?'4 6 112 112':undefined)
+}
+const RANKART755={Aprendiz:['#b9b2cf','#5d5676'],Adepto:['#8ff0c0','#22805a'],Veterano:['#93c8ff','#2a62b8'],Experto:['#cdb0ff','#6a3fc9'],Maestro:['#ffd08a','#b86f1d'],'Élite':['#ffb0d6','#c03a86'],Leyenda:['#fff0b0','#dd9422']};
+function rankArt755(rank){
+ if(art755['r'+rank])return art755['r'+rank];let [L,D]=RANKART755[rank]||RANKART755.Aprendiz,i=Math.max(0,Object.keys(RANKART755).indexOf(rank)),s='',edge='stroke="#160e24" stroke-width="3" stroke-linejoin="round"';
+ let crest=(k,f,x='')=>{let P=[[0,-34],[13,-27],[30,-27],[30,2],[22,20],[0,38],[-22,20],[-30,2],[-30,-27],[-13,-27]];return poly755(P.map(([a,b])=>[60+a*k,62+b*k]),f,x)};
+ if(i>=4)s+=`<circle cx="60" cy="60" r="60" fill="url(#h)" opacity="${.35+.2*(i-4)}"/>`;
+ if(i===6)s+=ring755(20,50,60,58).map((q,j)=>{let a=(-90+j*18)*Math.PI/180,r=j%2?46:58;return poly755([[60+30*Math.cos(a-.07),58+30*Math.sin(a-.07)],[60+r*Math.cos(a),58+r*Math.sin(a)],[60+30*Math.cos(a+.07),58+30*Math.sin(a+.07)]],mix755(L,D,j%2*.7),'opacity=".75"')}).join('');
+ if(i===2)s+=both755(`<g transform="translate(60 64) rotate(42)">${poly755([[-4.500,-52],[0,-60],[4.500,-52],[4.500,34],[-4.500,34]],'#e8f2ff','stroke="#160e24" stroke-width="2.500" stroke-linejoin="round"')}${poly755([[0,-60],[4.500,-52],[4.500,34],[0,34]],'#8fb2e0')}<rect x="-11" y="33" width="22" height="5" rx="2" fill="${D}" stroke="#160e24" stroke-width="2"/><rect x="-3" y="38" width="6" height="12" rx="2" fill="${L}" stroke="#160e24" stroke-width="2"/></g>`);
+ let nw=[0,0,0,3,4,5,6][i];if(nw)s+=wings755(nw,L,D,80,82,24+nw*1.800,10,2,i===6?14:16);
+ if(i===0){s+=poly755(ring755(8,40,60,60,-67.500),'url(#m)',edge)+poly755(ring755(8,33,60,60,-67.500),'#160e24')+poly755(ring755(8,30.500,60,60,-67.500),'url(#p)')+gem755(60,60,19,L,D,.8)}
+ else if(i===5){let P=[[-22,-24],[22,-24],[34,-6],[0,40],[-34,-6]].map(([a,b])=>[60+a,58+b]),T=[[-12,-24],[12,-24],[16,-6],[0,40],[-16,-6]].map(([a,b])=>[60+a,58+b]);s+=poly755(P.map(([x,y])=>[60+(x-60)*1.170,59+(y-59)*1.150]),'url(#m)',edge)+poly755(P,D,'stroke="#160e24" stroke-width="2.500" stroke-linejoin="round"')+poly755([P[0],T[0],T[4],P[4]],mix755(L,'#ffffff',.5))+poly755([T[0],T[1],T[2],T[4]],mix755(L,'#ffffff',.25))+poly755([T[1],P[1],P[2],T[2]],L)+poly755([P[4],T[4],P[3]],L)+poly755([T[4],T[2],P[3]],mix755(L,D,.35))+poly755([T[2],P[2],P[3]],D)+crown755(28,1.050,'#ffffff',L,3)}
+ else{let k=[0,1.120,.98,1.020,1,0,.98][i];s+=crest(k,'url(#m)',edge)+crest(k*.84,'#160e24')+crest(k*.77,'url(#p)')+poly755([[60,62-34*k*.77],[60+13*k*.77,62-27*k*.77],[60+30*k*.77,62-27*k*.77],[60+30*k*.77,62+2*k*.77],[60+22*k*.77,62+20*k*.77],[60,62+38*k*.77]],'#ffffff','opacity=".07"');
+  let ch=(y,w=15)=>poly755([[60-w,y],[60,y+9],[60+w,y],[60+w,y+7],[60,y+16],[60-w,y+7]],'url(#g)'),st=(r,cy)=>{let o='';for(let j=0;j<5;j++){let a=(-90+j*72)*Math.PI/180,b=a+.628,c=a-.628,R=[60+r*Math.cos(a),cy+r*Math.sin(a)],q=u=>[60+r*.44*Math.cos(u),cy+r*.44*Math.sin(u)];o+=poly755([R,q(b),[60,cy]],mix755(L,D,.25))+poly755([R,q(c),[60,cy]],mix755(L,'#ffffff',.6))}return o};
+  if(i===1)s+=gem755(60,49,8,L,D,.9)+ch(60);if(i===2)s+=ch(46,14)+ch(60,14);if(i===3)s+=st(20,61);if(i===4)s+=st(20,63)+gem755(60,63,6,'#ffffff',D,1)+gem755(60,27,10,L,D);
+  if(i===6)s+=st(19,66)+gem755(60,66,7,'#ff9cc8','#b0246a',1)+crown755(37,1.350,L,D,5)}
+ if(i>=3&&i!==5)s+=gem755(60,i===6?103:101,7,mix755(L,'#ffffff',.3),D,1);
+ return art755['r'+rank]=uri755(L,D,s)
+}
+
+(()=>{
+const quieto=matchMedia('(prefers-reduced-motion: reduce)'),espera=ms=>new Promise(r=>setTimeout(r,quieto.matches?0:ms));
+const [FI,FC]=DATOS.filas,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const trozo=(i,filas)=>`background-size:1600% ${filas*100}%;background-position:${i%16/15*100}% ${filas>1?Math.floor(i/16)/(filas-1)*100:0}%`;
+const ic=(o,c='')=>`<i class="ic ${c}" style="${trozo(o[0],FI)}" role="img" aria-label="${esc(o[1])}" title="${esc(o[1])}"></i>`;
+const cr=(i,c='')=>`<i class="cr ${c}" style="${trozo(i,FC)}"></i>`;
+const poner=(el,i,filas)=>{el.style.cssText+=';'+trozo(i,filas)};
+const cara=(donde,cual)=>donde.querySelector('.cara').setAttribute('href','#cara-'+cual);
+const vuelve=(el,clase)=>{el.classList.remove(clase);void el.offsetWidth;el.classList.add(clase)};
+
+// ---------- La isla ----------
+const isla=$('isla'),texto=$('isla-texto'),dentro=isla.firstElementChild;let turno=0;
+function ajusta(){isla.style.width=dentro.offsetWidth+'px'}
+async function di(frase,gesto='normal',rato=2600){
+ const mio=++turno;texto.textContent=frase;cara(isla,gesto);ajusta();
+ if(!rato)return;await new Promise(r=>setTimeout(r,rato));
+ if(mio===turno&&!bajando()){texto.textContent='LOLBITS';cara(isla,'normal');ajusta()}
+}
+const bajando=()=>['descargando','verificando'].includes(document.body.dataset.estado);
+new MutationObserver(()=>{
+ const e=document.body.dataset.estado,g={descargando:'baja',verificando:'mira',hecho:'lista',error:'error'}[e]||'normal';cara($('pulpito'),g);
+ if(g!=='normal')di({baja:'Descargando LOLBITS',mira:'Verificando',lista:'Descargado. Ábrelo.',error:'Algo ha fallado'}[g],g,bajando()?0:5000);
+}).observe(document.body,{attributes:true,attributeFilter:['data-estado']});
+
+// ---------- El arte del campeón, que se deshace en píxeles y vuelve a formarse ----------
+const lienzo=$('arte'),pincel=lienzo.getContext('2d'),chico=document.createElement('canvas'),fino=chico.getContext('2d'),fotos={};
+let foto=null,obra=0;
+const carga=n=>fotos[n]||(fotos[n]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='web/'+n}));
+function dibuja(grano){
+ const w=lienzo.width,h=lienzo.height;pincel.clearRect(0,0,w,h);if(!foto)return;
+ const k=Math.max(w/foto.width,h/foto.height),dw=foto.width*k,dh=foto.height*k,x=(w-dw)*.5,y=(h-dh)*.2;
+ if(grano<=1){pincel.imageSmoothingEnabled=true;pincel.imageSmoothingQuality='high';pincel.drawImage(foto,x,y,dw,dh);return}
+ const a=Math.ceil(w/grano),b=Math.ceil(h/grano);chico.width=a;chico.height=b;fino.drawImage(foto,x/grano,y/grano,dw/grano,dh/grano);
+ pincel.imageSmoothingEnabled=false;pincel.drawImage(chico,0,0,a,b,0,0,a*grano,b*grano);
+}
+function mide(){const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(lienzo.clientWidth*d),h=Math.round(lienzo.clientHeight*d);if(w!==lienzo.width||h!==lienzo.height){lienzo.width=w;lienzo.height=h;dibuja(1)}}
+async function revela(nombre){
+ const mia=++obra,nueva=await carga(nombre);if(mia!==obra||!nueva)return;const g=lienzo.width/1100;
+ if(foto&&!quieto.matches)for(const n of [8,20,44]){dibuja(n*g);await espera(50);if(mia!==obra)return}
+ foto=nueva;if(!quieto.matches)for(const n of [72,52,36,24,15,9,5]){dibuja(n*g);await espera(65);if(mia!==obra)return}
+ dibuja(1);
+}
+
+// ---------- Selección de campeón ----------
+const LUZ={17:'#9be04f',103:'#ff7fb0',64:'#ff8a4a',222:'#ff5f9e',412:'#4fe8b0',122:'#ff4f55',157:'#6fb6ff',99:'#ffd76a'};
+const elegir=$('elegir'),equipo=$('equipo'),pulpo=$('pulpito');let ronda=0,puesto=-1;
+elegir.innerHTML=DATOS.campeones.map((c,i)=>`<button type="button" role="radio" aria-checked="false" aria-label="${esc(c.n)}" title="${esc(c.n)}" tabindex="${i?-1:0}" data-i="${i}">${cr(c.cara)}</button>`).join('');
+async function equipa(i,saluda){
+ const c=DATOS.campeones[i],mia=++ronda;if(i===puesto&&!saluda)return;puesto=i;
+ [...elegir.children].forEach((b,j)=>{b.setAttribute('aria-checked',j===i);b.tabIndex=j===i?0:-1});
+ document.documentElement.style.setProperty('--luz',LUZ[c.id]);tinte(LUZ[c.id]);revela(c.arte);
+ equipo.dataset.listo='no';$('quien-n').textContent=c.n;$('quien-b').textContent=c.rol+(c.build==='La más jugada'?'':', '+c.build);
+ $('runas').innerHTML=c.runas.map(()=>'<li></li>').join('');$('objetos').innerHTML=c.obj.map((_,n)=>`<li data-n="${n+1}"></li>`).join('');
+ di('Equipando a '+c.n,'baja',0);cara(pulpo,'baja');
+ const huecos=[...$('runas').children,...$('objetos').children],cosas=[...c.runas,...c.obj];await espera(260);if(mia!==ronda)return;
+ await Promise.all(cosas.map(async(o,n)=>{
+  await espera(n*75);if(mia!==ronda)return;const h=huecos[n];h.innerHTML=ic(o);
+  if(quieto.matches)return;const a=h.getBoundingClientRect(),b=pulpo.getBoundingClientRect(),dx=b.left+b.width*.5-a.left-a.width/2,dy=b.top+b.height*.3-a.top-a.height/2;
+  // El pulpo lanza cada cosa a su hueco.
+  const vuelo=h.firstChild.animate([{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(-200deg)`},{transform:`translate(${dx*.45}px,${dy*.5-130}px) scale(1.5) rotate(-70deg)`,offset:.5},{transform:'none'}],{duration:430,easing:'cubic-bezier(.4,.1,.6,1)'});await Promise.race([vuelo.finished.catch(()=>{}),espera(700)]);
+  if(mia===ronda)vuelve(h,'clac');
+ }));
+ if(mia!==ronda)return;equipo.dataset.listo='si';cara(pulpo,'lista');di('¡'+c.n+' con todo puesto!','lista',2800);
+ await new Promise(r=>setTimeout(r,2800));if(mia===ronda&&!bajando())cara(pulpo,'normal');
+}
+elegir.addEventListener('click',e=>{const b=e.target.closest('button');if(b)equipa(+b.dataset.i)});
+elegir.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const n=elegir.children.length,i=(puesto+d+n)%n;elegir.children[i].focus();equipa(i)});
+// Se cargan antes de pulsar para que el cambio sea inmediato.
+elegir.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)carga(DATOS.campeones[b.dataset.i].arte)});
+
+// ---------- Contra quién juegas ----------
+const lineas=[...new Set(DATOS.rivales.map(r=>r.rol))];let linea=lineas[0];
+$('lineas').innerHTML=lineas.map(l=>`<button type="button" data-l="${l}">${l}</button>`).join('');
+function rival(r,habla){
+ [...$('rivales').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===DATOS.rivales.indexOf(r)));
+ poner($('enemigo'),r.cara,FC);$('enemigo-n').textContent=r.n;
+ $('opciones').innerHTML=r.op.map((o,n)=>`<li class="entra" style="--n:${n}">${cr(o.cara)}<b>${esc(o.n)}</b><span>${o.runa?ic(o.runa)+esc(o.runa[1]):''}</span></li>`).join('');
+ if(habla)di('Contra '+r.n+', tres opciones','mira');
+}
+function ponLinea(l,habla){
+ linea=l;[...$('lineas').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));const rs=DATOS.rivales.filter(r=>r.rol===l);
+ $('rivales').innerHTML=rs.map(r=>`<button type="button" data-i="${DATOS.rivales.indexOf(r)}" aria-label="${esc(r.n)}" title="${esc(r.n)}">${cr(r.cara)}</button>`).join('');rival(rs[0],habla);
+}
+$('lineas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ponLinea(b.dataset.l,true)});
+$('rivales').addEventListener('click',e=>{const b=e.target.closest('button');if(b)rival(DATOS.rivales[b.dataset.i],true)});
+ponLinea(linea);
+
+// ---------- En partida ----------
+const base=DATOS.campeones[0].obj;let muertes=2,ruta=[...base],hecho=false;
+poner($('ya'),DATOS.compra[0],FI);$('ya-n').textContent=DATOS.compra[1];
+function partida(nuevo=-1){
+ $('ya-o').textContent=DATOS.compra[2]+' de oro, para '+ruta[0][1];
+ $('ruta').innerHTML=ruta.map((o,n)=>`<li class="${n===nuevo?'nuevo':''}">${ic(o)}</li>`).join('');
+ const mal=muertes>=4&&!hecho;$('muertes').textContent=muertes+' muertes'+(muertes>2?' · '+(muertes-1)+' por Darius':'');
+ $('consejo').textContent=mal?'Aguantar más: elige':hecho?'Ya va el siguiente en tu ruta':muertes<4?'Todo normal':'';
+ $('aguante').innerHTML=mal?DATOS.aguante.map((o,n)=>`<button type="button" data-n="${n}" aria-label="Elegir ${esc(o[1])}">${ic(o)}</button>`).join(''):'';
+ $('morir').firstElementChild.textContent=muertes>=9?'Empezar de nuevo':'Morir otra vez';
+}
+$('morir').onclick=()=>{
+ if(muertes>=9){muertes=2;hecho=false;ruta=[...base];partida();di('Partida nueva','normal');return}
+ muertes++;partida();vuelve($('mini'),'golpe');di(muertes<4?'Darius te ha matado':muertes===4?'Dos objetos para aguantar':muertes+' muertes, ánimo',muertes<4?'normal':'error');
+};
+$('aguante').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const o=DATOS.aguante[b.dataset.n];hecho=true;
+ ruta=[ruta[0],o,...ruta.slice(1).filter(x=>x[0]!==o[0])].slice(0,base.length);partida(1);di(o[1]+', el siguiente','lista');$('morir').focus({preventScroll:true});
+});
+partida();
+
+// ---------- Nota ----------
+const TONO=['#ef4444','#ef4444','#ef4444','#f97316','#f97316','#eab308','#eab308','#22c55e','#22c55e','#38d9a0','#7fe9ff'],num=(v,d=1)=>v.toFixed(d).replace('.',',');
+$('barras').innerHTML=TONO.map((c,n)=>`<i style="--n:${n};--c:${c}">${n}</i>`).join('');
+function nota(){
+ const k=+$('m-k').value,d=+$('m-d').value,c=+$('m-c').value,v=Math.max(0,Math.min(10,4.6+k*.3-d*.38+(c-5)*.62)),n=Math.round(v),caja=$('corre').parentElement.parentElement;
+ $('v-k').textContent=k;$('v-d').textContent=d;$('v-c').textContent=num(c);$('nota').textContent=num(v);caja.style.setProperty('--v',n);caja.style.setProperty('--c',TONO[n]);
+ [...$('barras').children].forEach((b,i)=>b.classList.toggle('si',i<=n));cara($('corre'),v<3?'error':v<6?'mira':v<8?'normal':'lista');
+}
+for(const id of ['m-k','m-d','m-c'])$(id).addEventListener('input',nota);nota();
+
+// ---------- Maestría e insignias, con el mismo dibujo que la app ----------
+const RANGOS=[[1,'Aprendiz'],[10,'Adepto'],[20,'Veterano'],[30,'Experto'],[50,'Maestro'],[75,'Élite'],[100,'Leyenda']],MED=[['bajas','Bajas',3],['tanque','Aguante',5],['vision','Visión',7],['victoria','Victorias',9]];let rango='';
+function nivel(habla){
+ const n=+$('m-n').value,r=RANGOS.findLast(x=>n>=x[0])[1];$('v-n').textContent=n;if(r===rango)return;
+ const antes=rango;rango=r;$('rango-i').src=rankArt755(r);$('rango-n').textContent=r;if(antes){vuelve($('rango-i'),'sube');if(habla)di(r==='Leyenda'?'¡Leyenda!':'Rango '+r,'lista')}
+}
+$('m-n').addEventListener('input',()=>nivel(true));nivel();
+function medallas(){$('medallas').innerHTML=MED.map(([g,n,t],i)=>`<button type="button" data-i="${i}"><img alt="" src="${badgeArt755(g,t)}">${n}<br><b>${TIERS755[t][0]}</b></button>`).join('')}
+$('medallas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=MED[b.dataset.i];m[2]=m[2]%10+1;b.firstElementChild.src=badgeArt755(m[0],m[2]);b.querySelector('b').textContent=TIERS755[m[2]][0];vuelve(b.firstElementChild,'sube')});
+medallas();
+
+// ---------- Todos los campeones ----------
+const total=DATOS.caras.length,FILAS=4,porFila=Math.ceil(total/FILAS);[$('total-c').textContent,$('total-b').textContent]=DATOS.total;
+$('nombres').innerHTML=DATOS.caras.map(n=>`<option value="${esc(n)}">`).join('');
+$('cintas').innerHTML=Array.from({length:FILAS},(_,f)=>`<div data-va="${f%2?1:-1}">${DATOS.caras.map((n,i)=>i).filter(i=>i%FILAS===f).map(i=>cr(i).replace('<i ',`<i data-i="${i}" title="${esc(DATOS.caras[i])}" `)).join('')}</div>`).join('');
+function carta(i,habla){
+ const n=DATOS.caras[i],[fuerte,duos]=DATOS.fichas[i];document.querySelector('.cintas .on')?.classList.remove('on');document.querySelector(`.cintas [data-i="${i}"]`)?.classList.add('on');
+ $('carta').innerHTML=`${cr(i)}<div><h3>${esc(n)}</h3><p>${esc(fuerte)}</p></div><ul>${duos.map(([j,m])=>`<li><button type="button" data-i="${j}" aria-label="Ver ${esc(DATOS.caras[j])}" title="${esc(DATOS.caras[j])}">${cr(j)}</button><span><b>Con ${esc(DATOS.caras[j])}.</b> ${esc(m)}</span></li>`).join('')}</ul>`;
+ if(habla)di(n,'normal',1600);
+}
+for(const id of ['cintas','carta'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)carta(+b.dataset.i,true)});
+const llano=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();
+$('buscar').addEventListener('input',e=>{const q=llano(e.target.value);if(!q)return;let i=DATOS.caras.findIndex(n=>llano(n)===q);if(i<0)i=DATOS.caras.findIndex(n=>llano(n).startsWith(q));if(i>=0)carta(i)});
+carta(Math.max(0,DATOS.caras.indexOf('Leona')));
+
+// ---------- Jungla ----------
+const CAMPOS=[['Rojo',52,73],['Krugs',57,83],['Picuchillos',46,63],['Lobos',27,58],['Azul',26,47],['Gromp',13,42]],junglero=$('junglero');let paseo=0;
+$('camino').setAttribute('points',CAMPOS.map(c=>c[1]+','+c[2]).join(' '));$('campos').innerHTML=CAMPOS.map((c,n)=>`<li style="--px:${c[1]};--py:${c[2]}" title="${c[0]}">${n+1}</li>`).join('');
+const pasea=(x,y)=>{junglero.style.left=x+'%';junglero.style.top=y+'%'};
+$('limpiar').onclick=async()=>{
+ const mio=++paseo,li=[...$('campos').children];li.forEach(l=>l.className='');cara(junglero,'mira');
+ for(const [n,c] of CAMPOS.entries()){pasea(c[1],c[2]);di((n+1)+'. '+c[0],'mira',0);await espera(850);if(mio!==paseo)return;li[n].className='hecho'}
+ cara(junglero,'lista');di('Jungla limpia','lista');
+};
+
+// ---------- Cielo de píxeles: se tiñe con el campeón y sigue al ratón ----------
+const cielo=$('cielo'),nube=cielo.getContext('2d'),BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16-.5);
+let color=[110,60,210],meta=color,raton=[.7,.3],cuadro=null;
+const hex3=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function tinte(h){meta=hex3(h);if(quieto.matches){color=meta;pintaCielo(0)}}
+function pintaCielo(t){
+ const w=Math.ceil(innerWidth/12),h=Math.ceil(innerHeight/12);if(cielo.width!==w||cielo.height!==h||!cuadro){cielo.width=w;cielo.height=h;cuadro=nube.createImageData(w,h)}
+ color=color.map((v,i)=>v+(meta[i]-v)*.12);const s=scrollY/innerHeight,d=cuadro.data,m=Math.max(w,h),
+  B=[[.82+.08*Math.sin(t*.21),.3+.2*Math.sin(s*1.300),.46,color,.3],[.12+.1*Math.sin(t*.17+2),.75+.25*Math.cos(s*1.700),.5,[122,40,230],.42],[.5+.3*Math.sin(s*2.1+1),1+.2*Math.sin(t*.13),.4,[60,40,200],.36],[raton[0],raton[1],.17,color,.16]];
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  let r=28,g=13,b=56;const u=BAYER[(y&3)*4+(x&3)];
+  for(const [bx,by,br,c,f] of B){const dx=(x-bx*w)/m,dy=(y-by*h)/m,q=1-Math.sqrt(dx*dx+dy*dy)/br;if(q<=0)continue;const e=Math.max(0,Math.round(q*7+u)/7)*f;r+=(c[0]-r)*e;g+=(c[1]-g)*e;b+=(c[2]-b)*e}
+  d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255}
+ nube.putImageData(cuadro,0,0);
+}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')raton=[e.clientX/innerWidth,e.clientY/innerHeight]},{passive:true});
+let ultimo=0;(function late(t){if(!quieto.matches){requestAnimationFrame(late);if(t-ultimo<70)return}ultimo=t;pintaCielo(t/1000)})(0);
+
+// ---------- Movimiento con la página ----------
+const cintas=[...$('cintas').children],prog=$('programa');let pide=false;
+function mueve(){
+ pide=false;const alto=innerHeight,abajo=scrollY>alto*.75;if(document.body.classList.toggle('bajado',abajo)!==mueve.antes){mueve.antes=abajo;ajusta()}
+ if(quieto.matches)return;const r=prog.getBoundingClientRect();prog.style.setProperty('--cae',Math.max(0,Math.min(26,(r.top-alto*.12)/alto*42)).toFixed(2));
+ const c=$('cintas').getBoundingClientRect();if(c.bottom>-200&&c.top<alto+200){const v=(alto-c.top)/(alto+c.height);for(const f of cintas){const sobra=f.scrollWidth-innerWidth;f.style.setProperty('--x',-(f.dataset.va<0?v:1-v)*Math.max(0,sobra))}}
+}
+const avisa=()=>{if(!pide){pide=true;requestAnimationFrame(mueve)}};
+addEventListener('scroll',avisa,{passive:true});addEventListener('resize',()=>{mide();ajusta();avisa();if(quieto.matches)pintaCielo(0)});
+addEventListener('hashchange',abre);function abre(){if(location.hash==='#yala')$('yala').open=true}abre();document.querySelector('.yatengo').addEventListener('click',()=>$('yala').open=true);
+mide();mueve();ajusta();
+document.fonts.ready.then(()=>{ajusta();equipa(0,true)});
+})();
 
 </script></body></html>
